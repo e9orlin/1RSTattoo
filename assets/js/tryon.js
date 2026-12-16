@@ -502,10 +502,40 @@
         ctx.drawImage(bodyEl, 0, 0, ow, oh);
 
         function triggerDownload() {
-          var a = document.createElement("a");
-          a.download = "1RS_Tattoo_Tryon.jpg";
-          a.href = canvas.toDataURL("image/jpeg", 0.92);
-          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          var fileName = "1RSTattoo.jpg";
+          if (canvas.toBlob) {
+            canvas.toBlob(function (blob) {
+              if (!blob) return;
+
+              // On mobile browsers (iOS Safari / Android Chrome), use native Share Sheet if file sharing is supported
+              var isTouchDevice = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+              if (isTouchDevice && navigator.share && navigator.canShare) {
+                try {
+                  var file = new File([blob], fileName, { type: "image/jpeg" });
+                  if (navigator.canShare({ files: [file] })) {
+                    navigator.share({ files: [file], title: "1RS Tattoo Studio" }).catch(function () {});
+                    return;
+                  }
+                } catch (e) {}
+              }
+
+              // Blob URL fallback (works reliably on desktop + Safari Preview/Download)
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement("a");
+              a.download = fileName;
+              a.href = url;
+              a.rel = "noopener";
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+            }, "image/jpeg", 0.92);
+          } else {
+            var a = document.createElement("a");
+            a.download = fileName;
+            a.href = canvas.toDataURL("image/jpeg", 0.92);
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          }
         }
 
         if (sketches.length === 0) {

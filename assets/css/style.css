@@ -178,13 +178,33 @@ section {
 
 .section-desc {
   font-size: 1rem; color: var(--text-muted);
-  max-width: 620px; margin-bottom: 32px;
+  max-width: 620px; margin: 0 auto 32px;
+}
+
+.portfolio-section .container > .section-tag,
+.portfolio-section .container > .section-title,
+.portfolio-section .container > .section-desc,
+.tryon-section .container > .section-tag,
+.tryon-section .container > .section-title,
+.tryon-section .container > .section-desc {
+  text-align: center;
+}
+
+.portfolio-section .container,
+.tryon-section .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.works-grid,
+.portfolio-more-wrapper,
+.tryon-minimal-app {
+  width: 100%;
 }
 
 .glass-panel {
-  background: var(--bg-card);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  background: rgba(13, 13, 19, 0.92);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-glass);
@@ -317,7 +337,7 @@ section {
   max-width: 440px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: clamp(18px, 3.2svh, 30px);
   animation: hubFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -353,12 +373,12 @@ section {
   animation: pulseDot 2.2s ease-in-out infinite;
 }
 
-.links-stack { display: flex; flex-direction: column; gap: 11px; }
+.links-stack { display: flex; flex-direction: column; gap: clamp(13px, 2.4svh, 22px); }
 
 .link-card {
   position: relative;
   display: flex; align-items: center; gap: 15px;
-  padding: 15px 18px; border-radius: 18px;
+  padding: clamp(14px, 2.2svh, 20px) 18px; border-radius: 18px;
   background: linear-gradient(135deg, rgba(198, 160, 82, 0.14) 0%, rgba(16, 16, 23, 0.92) 58%);
   border: 1px solid var(--border-gold);
   box-shadow: var(--shadow-glass);
@@ -832,10 +852,13 @@ section {
   .site-header--compact .nav-menu--compact { display: none; }
 
   .hub-screen {
-    padding: 24px 14px 28px;
+    padding: clamp(20px, 4svh, 40px) 14px clamp(24px, 4svh, 40px);
   }
   .links-shell {
-    gap: 16px;
+    gap: clamp(18px, 3.5svh, 32px);
+  }
+  .links-stack {
+    gap: clamp(14px, 2.6svh, 24px);
   }
   .hub-brand-logo img {
     height: 44px;
@@ -844,7 +867,7 @@ section {
     font-size: 1.3rem;
   }
   .link-card {
-    padding: 13px 15px;
+    padding: clamp(14px, 2.4svh, 22px) 16px;
     gap: 13px;
     border-radius: 16px;
   }
