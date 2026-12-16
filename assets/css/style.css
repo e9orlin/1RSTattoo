@@ -862,14 +862,13 @@ section {
     position: fixed;
     left: 0;
     right: 0;
-    bottom: -40px;
-    height: calc(170px + env(safe-area-inset-bottom));
+    bottom: -10px;
+    height: calc(56px + env(safe-area-inset-bottom));
     background: linear-gradient(
       to top,
       #000000 0%,
-      #000000 38%,
-      rgba(0, 0, 0, 0.82) 64%,
-      rgba(0, 0, 0, 0.35) 84%,
+      #000000 28%,
+      rgba(0, 0, 0, 0.65) 58%,
       transparent 100%
     );
     pointer-events: none;
