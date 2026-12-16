@@ -51,9 +51,10 @@
     document.querySelectorAll(".fade-in-up").forEach(el => el.classList.add("visible"));
   }, 1800);
 
-  // 2. FIXED HEADER SCROLL STATE & CONTINUOUS SCROLL-DRIVEN BODY REVEAL
+  // 2. HEADER SCROLL STATE, BACK-TO-TOP BUTTON & CONTINUOUS SCROLL-DRIVEN BODY REVEAL
   const stickyHeader = document.getElementById("sticky-header");
   const bodyReveal = document.getElementById("site-body-reveal");
+  const backToTopBtn = document.getElementById("back-to-top");
   let scrollRafPending = false;
 
   function applyScrollState() {
@@ -61,6 +62,9 @@
     const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
     if (stickyHeader) {
       stickyHeader.classList.toggle("is-scrolled", scrollY > 12);
+    }
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle("is-visible", scrollY > 240);
     }
     if (bodyReveal) {
       const hasHashTarget = Boolean(window.location.hash && window.location.hash !== "#top");
@@ -315,7 +319,8 @@
       const targetElem = document.querySelector(targetId);
       if (targetElem) {
         e.preventDefault();
-        const headerH = stickyHeader ? Math.max(46, stickyHeader.offsetHeight - 16) : 54;
+        const isMobile = window.innerWidth <= 768;
+        const headerH = isMobile ? 8 : (stickyHeader ? Math.max(46, stickyHeader.offsetHeight - 10) : 56);
         const offsetPos = targetElem.getBoundingClientRect().top + window.pageYOffset - headerH;
         window.scrollTo({ top: offsetPos, behavior: "smooth" });
       }
