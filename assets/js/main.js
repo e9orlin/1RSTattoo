@@ -19,13 +19,18 @@
     document.querySelectorAll(".fade-in-up").forEach(el => el.classList.add("visible"));
   }, 1800);
 
-  // 2. FIXED HEADER SCROLL STATE
+  // 2. FIXED HEADER SCROLL STATE & SITE BODY REVEAL
   const stickyHeader = document.getElementById("sticky-header");
+  const bodyReveal = document.getElementById("site-body-reveal");
 
   function handleScroll() {
     const scrollY = window.pageYOffset || document.documentElement.scrollTop;
     if (stickyHeader) {
       stickyHeader.classList.toggle("is-scrolled", scrollY > 12);
+    }
+    if (bodyReveal) {
+      const hasHashTarget = Boolean(window.location.hash && window.location.hash !== "#top");
+      bodyReveal.classList.toggle("is-revealed", scrollY > 16 || hasHashTarget);
     }
   }
 
@@ -248,7 +253,9 @@
       const targetElem = document.querySelector(targetId);
       if (targetElem) {
         e.preventDefault();
-        const offsetPos = targetElem.getBoundingClientRect().top + window.pageYOffset - 72;
+        if (bodyReveal) bodyReveal.classList.add("is-revealed");
+        const headerH = stickyHeader ? stickyHeader.offsetHeight : 64;
+        const offsetPos = targetElem.getBoundingClientRect().top + window.pageYOffset - headerH;
         window.scrollTo({ top: offsetPos, behavior: "smooth" });
       }
     });

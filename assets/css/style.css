@@ -108,32 +108,43 @@ a { color: inherit; }
 
 .bg-lacquer-sheen {
   position: absolute;
-  top: -150%;
-  left: -150%;
-  width: 400%;
-  height: 400%;
+  top: 0;
+  left: -85%;
+  width: 270%;
+  height: 100%;
   mix-blend-mode: multiply;
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   background: linear-gradient(
-    125deg,
+    120deg,
     #000000 0%,
-    #000000 40%,
+    #000000 41%,
     #16161c 46%,
     #24242b 49%,
     #2d271a 50%,
     #202026 51.5%,
     #141419 55%,
-    #000000 60%,
+    #000000 59%,
     #000000 100%
   );
   animation: lacquerSheen 4.5s linear infinite alternate;
 }
 
 @keyframes lacquerSheen {
-  0% { transform: translate3d(-18%, -18%, 0); }
-  100% { transform: translate3d(18%, 18%, 0); }
+  0% { transform: translate3d(-30%, 0, 0); }
+  100% { transform: translate3d(30%, 0, 0); }
+}
+
+/* Smooth fade-in of the rest of the site on scroll */
+.site-body-reveal {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.site-body-reveal.is-revealed {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* ===== DIVIDER & ANIMATIONS ===== */
@@ -321,13 +332,16 @@ section {
 
 /* ===== FIRST SCREEN: LINKS HUB ===== */
 .hub-screen {
-  min-height: 100vh;
-  min-height: 100lvh;
+  min-height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(96px, 11vh, 126px) 24px clamp(28px, 4vh, 48px);
+  padding: clamp(96px, 11vh, 136px) 24px 48px;
+}
+
+.portfolio-section {
+  padding-top: 48px;
 }
 
 .links-shell {
@@ -843,8 +857,8 @@ section {
 
 @media (max-width: 768px) {
   .container { padding: 0 14px; }
-  section { padding: 52px 0; }
-  .portfolio-section { padding-top: 76px; }
+  section { padding: 48px 0; }
+  .portfolio-section { padding-top: 22px; }
 
   .bg-lacquer-art::after {
     background: linear-gradient(to top, #000000 0%, #000000 13%, transparent 28%);
