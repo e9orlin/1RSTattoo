@@ -356,17 +356,34 @@ section {
 }
 
 .profile-pill {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: clamp(0.72rem, 0.85vw, 0.84rem); font-weight: 700; letter-spacing: 1.6px;
-  text-transform: uppercase; color: var(--text-muted);
-  background: rgba(198, 160, 82, 0.08);
-  border: 1px solid rgba(198, 160, 82, 0.28);
-  padding: clamp(6px, 0.8vh, 9px) clamp(16px, 1.6vw, 22px); border-radius: var(--radius-full);
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: clamp(0.72rem, 0.85vw, 0.84rem); font-weight: 700; letter-spacing: 1.3px;
+  text-transform: uppercase; color: var(--text-main);
+  background: rgba(198, 160, 82, 0.1);
+  border: 1px solid rgba(198, 160, 82, 0.36);
+  padding: clamp(7px, 0.9vh, 10px) clamp(15px, 1.6vw, 22px);
+  border-radius: var(--radius-full);
+  text-decoration: none; cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), color var(--transition-fast);
 }
-.profile-pill-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--accent-gold); box-shadow: 0 0 8px var(--accent-gold);
-  animation: pulseDot 2.2s ease-in-out infinite;
+.profile-pill:hover {
+  background: rgba(198, 160, 82, 0.2);
+  border-color: var(--accent-gold-bright);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.profile-pill:active { transform: translateY(0) scale(0.98); }
+.profile-pill-pin {
+  width: 14px; height: 14px; flex-shrink: 0;
+  color: var(--accent-gold);
+}
+.profile-pill-arrow {
+  width: 13px; height: 13px; flex-shrink: 0;
+  color: var(--accent-gold);
+  transition: transform var(--transition-fast);
+}
+.profile-pill:hover .profile-pill-arrow {
+  transform: translateY(2px);
 }
 
 .links-stack {
@@ -749,9 +766,9 @@ section {
 
 /* ===== FOOTER (CENTERED) ===== */
 .site-footer {
-  background: transparent;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 45%, #000000 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 48px 0 max(32px, env(safe-area-inset-bottom));
+  padding: 48px 0 max(36px, env(safe-area-inset-bottom));
   position: relative; z-index: 10;
 }
 .site-footer::before {
