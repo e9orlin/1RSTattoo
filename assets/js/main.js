@@ -21,16 +21,16 @@
 
   // 2. COMPACT STICKY HEADER & SCROLLSPY
   const stickyHeader = document.getElementById("sticky-header");
-  const hubScreen = document.querySelector(".hub-screen");
+  const hubLogo = document.querySelector(".hub-brand-logo");
   const navLinks = document.querySelectorAll(".nav-menu .nav-link");
   const sections = document.querySelectorAll("section[id]");
 
   function handleScroll() {
     const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-    const threshold = hubScreen ? Math.max(260, hubScreen.offsetHeight * 0.65) : 320;
+    const shouldShow = hubLogo ? hubLogo.getBoundingClientRect().top <= 12 : scrollY > 40;
 
     if (stickyHeader) {
-      stickyHeader.classList.toggle("is-visible", scrollY > threshold);
+      stickyHeader.classList.toggle("is-visible", shouldShow);
     }
 
     let activeId = "";
