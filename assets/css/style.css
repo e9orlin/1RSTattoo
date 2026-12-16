@@ -3,7 +3,7 @@
    ========================================================================== */
 
 :root {
-  --bg-dark: #060608;
+  --bg-dark: #000000;
   --bg-card: rgba(13, 13, 18, 0.85);
   --border-glass: rgba(255, 255, 255, 0.08);
   --border-glass-bright: rgba(255, 255, 255, 0.16);
@@ -89,18 +89,8 @@ a { color: inherit; }
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
-  contain: strict;
   background: #000000;
   isolation: isolate;
-  mix-blend-mode: screen;
-}
-.bg-lacquer-art::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(to top, #000000 0%, transparent 12%);
 }
 
 .bg-lacquer-img {
@@ -141,16 +131,16 @@ a { color: inherit; }
   100% { transform: translate3d(30%, 0, 0); }
 }
 
-/* Smooth fade-in of the rest of the site on scroll */
+/* Smooth fade-in of the rest of the site on scroll (z-index: 2 keeps ALL content above bottom vignette) */
 .site-body-reveal {
+  position: relative;
+  z-index: 2;
   opacity: 0;
-  transform: translateY(18px);
   pointer-events: none;
-  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .site-body-reveal.is-revealed {
   opacity: 1;
-  transform: translateY(0);
   pointer-events: auto;
 }
 
@@ -867,27 +857,27 @@ section {
   section { padding: 48px 0; }
   .portfolio-section { padding-top: 22px; }
 
-  .bg-lacquer-art::after {
-    background: none;
-  }
-
   .bottom-chrome-shield {
     display: block;
     position: fixed;
     left: 0;
     right: 0;
-    bottom: -4px;
-    height: calc(130px + env(safe-area-inset-bottom));
+    bottom: -40px;
+    height: calc(170px + env(safe-area-inset-bottom));
     background: linear-gradient(
       to top,
-      #060608 0%,
-      #060608 42%,
-      rgba(6, 6, 8, 0.78) 68%,
-      rgba(6, 6, 8, 0.32) 86%,
+      #000000 0%,
+      #000000 38%,
+      rgba(0, 0, 0, 0.82) 64%,
+      rgba(0, 0, 0, 0.35) 84%,
       transparent 100%
     );
     pointer-events: none;
     z-index: 1;
+  }
+
+  .site-footer {
+    padding-bottom: max(56px, calc(env(safe-area-inset-bottom) + 32px));
   }
 
   .brand-logo { gap: 11px; }
