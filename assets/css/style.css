@@ -75,8 +75,6 @@ a { color: inherit; }
   background: #000000;
   isolation: isolate;
   mix-blend-mode: screen;
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
 }
 
 .bg-lacquer-img {
@@ -91,6 +89,7 @@ a { color: inherit; }
   position: absolute;
   inset: 0;
   mix-blend-mode: multiply;
+  will-change: background-position;
   background: linear-gradient(
     125deg,
     #000000 0%,
@@ -731,7 +730,7 @@ section {
 .site-footer {
   background: transparent;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 48px 0 32px;
+  padding: 48px 0 max(32px, env(safe-area-inset-bottom));
   position: relative; z-index: 10;
 }
 .site-footer::before {
@@ -854,6 +853,18 @@ section {
 @media (max-width: 370px) {
   .maps-grid { grid-template-columns: 1fr; }
   .map-card { flex-direction: row; text-align: left; padding: 13px 16px; }
+}
+
+@media (hover: none) {
+  .link-card:hover,
+  .map-card:hover,
+  .address-card:hover,
+  .work-card:hover {
+    transform: none;
+  }
+  .work-card:hover img {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

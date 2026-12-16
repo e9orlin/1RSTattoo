@@ -68,10 +68,13 @@
     function fallbackCopy(text) {
       const ta = document.createElement("textarea");
       ta.value = text;
+      ta.setAttribute("readonly", "");
       ta.style.position = "fixed";
       ta.style.opacity = "0";
+      ta.style.fontSize = "16px";
       document.body.appendChild(ta);
       ta.select();
+      ta.setSelectionRange(0, text.length);
       try { document.execCommand("copy"); } catch (e) {}
       document.body.removeChild(ta);
       showCopied();
@@ -209,6 +212,7 @@
 
     lightbox.addEventListener("touchmove", e => {
       if (!lightbox.classList.contains("active") || e.touches.length !== 1) return;
+      e.preventDefault();
       const t = e.touches[0];
       const dx = t.clientX - touchStartX;
       const dy = t.clientY - touchStartY;
@@ -226,7 +230,7 @@
         lightboxContent.style.transform = "translate3d(0, " + dy + "px, 0)";
         lightboxContent.style.opacity = String(Math.max(0.25, 1 - Math.abs(dy) / 300));
       }
-    }, { passive: true });
+    }, { passive: false });
 
     lightbox.addEventListener("touchend", () => {
       if (!lightbox.classList.contains("active")) return;

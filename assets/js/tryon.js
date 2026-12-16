@@ -413,15 +413,27 @@
 
       var bodyEl = new Image();
       bodyEl.onload = function () {
-        var ow = bodyEl.naturalWidth;
-        var oh = bodyEl.naturalHeight;
+        // Ограничиваем размер холста до 2048px, чтобы iOS Safari не падал на 12-48MP фото
+        var maxSide = 2048;
+        var exportScale = Math.min(1, maxSide / Math.max(bodyEl.naturalWidth, bodyEl.naturalHeight));
+        var ow = Math.round(bodyEl.naturalWidth * exportScale);
+        var oh = Math.round(bodyEl.naturalHeight * exportScale);
         var canvas = document.createElement("canvas");
         canvas.width = ow; canvas.height = oh;
         var ctx = canvas.getContext("2d");
         ctx.drawImage(bodyEl, 0, 0, ow, oh);
 
-        var bR = bodyBg.getBoundingClientRect();
-        var cR = canvasContainer.getBoundingClientRect();
+        function triggerDownload() {
+          var a = document.createElement("a");
+          a.download = "1RS_Tattoo_Tryon.jpg";
+          a.href = canvas.toDataURL("image/jpeg", 0.92);
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        }
+
+        if (sketches.length === 0) {
+          triggerDownload();
+          return;
+        }
 
         // Используем boundingClientRect изображения тела
         var bR = bodyBg.getBoundingClientRect();
@@ -438,9 +450,9 @@
             drawW = bR.height * imgAspect;
         }
         
-        // Коэффициенты перевода пикселей экрана в пиксели файла
-        var kx = bodyEl.naturalWidth / drawW;
-        var ky = bodyEl.naturalHeight / drawH;
+        // Коэффициенты перевода пикселей экрана в пиксели итогового холста
+        var kx = ow / drawW;
+        var ky = oh / drawH;
         
         // Смещение изображения внутри контейнера
         var offsetX = (bR.width - drawW) / 2;
@@ -476,13 +488,14 @@
             ctx.restore();
             pending--;
             if (pending === 0) {
-              var a = document.createElement("a");
-              a.download = "1RS_Tattoo_Tryon.jpg";
-              a.href = canvas.toDataURL("image/jpeg", 0.95);
-              document.body.appendChild(a); a.click(); document.body.removeChild(a);
+              triggerDownload();
             }
           };
-          skEl.onerror = function() { console.error("Ошибка эскиза:", sk.src); };
+          skEl.onerror = function() {
+            console.error("Ошибка эскиза:", sk.src);
+            pending--;
+            if (pending === 0) triggerDownload();
+          };
           skEl.src = sk.src;
         });
       };
