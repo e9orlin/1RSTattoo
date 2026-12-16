@@ -317,30 +317,31 @@ section {
 /* ===== FIXED CENTERED LOGO HEADER WITH FULL-WIDTH SOFT GRADIENT ON SCROLL ===== */
 .site-header {
   position: fixed;
-  top: 0;
+  top: max(10px, env(safe-area-inset-top));
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: max(12px, env(safe-area-inset-top)) 0 16px;
+  padding: 4px 0 12px;
   pointer-events: none;
 }
 
 .site-header::before {
   content: '';
   position: absolute;
-  top: -120px;
+  top: -8px;
   left: 0;
   right: 0;
   bottom: -44px;
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.98) 54%,
-    rgba(0, 0, 0, 0.88) 66%,
-    rgba(0, 0, 0, 0.68) 76%,
-    rgba(0, 0, 0, 0.42) 84%,
-    rgba(0, 0, 0, 0.18) 92%,
-    rgba(0, 0, 0, 0.05) 97%,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.72) 14%,
+    rgba(0, 0, 0, 0.94) 30%,
+    rgba(0, 0, 0, 0.94) 52%,
+    rgba(0, 0, 0, 0.74) 68%,
+    rgba(0, 0, 0, 0.44) 80%,
+    rgba(0, 0, 0, 0.18) 90%,
+    rgba(0, 0, 0, 0.04) 96%,
     rgba(0, 0, 0, 0) 100%
   );
   opacity: 0;
