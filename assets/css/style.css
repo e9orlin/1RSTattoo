@@ -875,7 +875,7 @@ section {
   .portfolio-section { padding-top: 22px; }
 
   .site-footer {
-    padding-bottom: max(56px, calc(env(safe-area-inset-bottom) + 32px));
+    padding: 36px 0 18px;
   }
 
   .brand-logo { gap: 11px; }
