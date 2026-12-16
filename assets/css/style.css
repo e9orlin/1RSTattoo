@@ -75,6 +75,8 @@ a { color: inherit; }
   background: #000000;
   isolation: isolate;
   mix-blend-mode: screen;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 .bg-lacquer-img {
