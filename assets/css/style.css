@@ -122,23 +122,23 @@ a { color: inherit; }
 
 .bg-lacquer-sheen {
   position: absolute;
-  top: -20%;
-  left: -20%;
-  width: 140%;
-  height: 140%;
+  top: 50%;
+  left: 50%;
+  width: 42vmax;
+  height: 144vmax;
+  margin-left: -21vmax;
+  margin-top: -72vmax;
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   background: linear-gradient(
-    var(--sheen-deg, 135deg),
+    90deg,
     transparent 0%,
-    transparent 38.5%,
-    rgba(215, 220, 232, 0.08) 42.5%,
-    rgba(235, 238, 245, 0.19) 48%,
-    rgba(248, 248, 252, 0.24) 54%,
-    rgba(238, 214, 146, 0.22) 57.5%,
-    rgba(218, 174, 76, 0.19) 59.5%,
-    transparent 61.5%,
+    rgba(215, 220, 232, 0.08) 15%,
+    rgba(235, 238, 245, 0.19) 38%,
+    rgba(248, 248, 252, 0.24) 62%,
+    rgba(238, 214, 146, 0.22) 79%,
+    rgba(218, 174, 76, 0.19) 90%,
     transparent 100%
   );
   animation: lacquerSheen 4.8s linear infinite alternate;
@@ -156,8 +156,8 @@ a { color: inherit; }
 }
 
 @keyframes lacquerSheen {
-  0%, 10% { transform: translate3d(-54%, -54%, 0); }
-  90%, 100% { transform: translate3d(54%, 54%, 0); }
+  0%, 10% { transform: rotate(var(--sheen-deg, 45deg)) translate3d(-94vmax, 0, 0); }
+  90%, 100% { transform: rotate(var(--sheen-deg, 45deg)) translate3d(94vmax, 0, 0); }
 }
 
 /* Scroll-driven continuous fade-in/out of the rest of the site */

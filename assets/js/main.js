@@ -292,11 +292,11 @@
   // 5. SUBTLE RANDOM DIAGONAL ANGLE PER SHEEN PASS (UPDATES DURING DARK PAUSE)
   const sheenEl = document.querySelector(".bg-lacquer-sheen");
   if (sheenEl) {
-    let lastDeg = 135;
+    let lastDeg = 45;
     sheenEl.addEventListener("animationiteration", () => {
-      let nextDeg = 122 + Math.random() * 26; // 122deg .. 148deg (always diagonal)
+      let nextDeg = 32 + Math.random() * 26; // 32deg .. 58deg (always diagonal)
       if (Math.abs(nextDeg - lastDeg) < 5) {
-        nextDeg = lastDeg > 135 ? 124 + Math.random() * 7 : 139 + Math.random() * 7;
+        nextDeg = lastDeg > 45 ? 34 + Math.random() * 7 : 49 + Math.random() * 7;
       }
       lastDeg = nextDeg;
       sheenEl.style.setProperty("--sheen-deg", nextDeg.toFixed(1) + "deg");
