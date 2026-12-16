@@ -7,7 +7,7 @@
   --bg-card: rgba(13, 13, 18, 0.85);
   --border-glass: rgba(255, 255, 255, 0.08);
   --border-glass-bright: rgba(255, 255, 255, 0.16);
-  --border-gold: rgba(198, 160, 82, 0.42);
+  --border-gold: rgba(198, 160, 82, 0.22);
   --accent-gold: #c6a052;
   --accent-gold-bright: #e8c575;
   --text-main: #f4f4f7;
@@ -430,16 +430,16 @@ section {
   display: inline-flex; align-items: center; gap: 7px;
   font-size: clamp(0.72rem, 0.85vw, 0.84rem); font-weight: 700; letter-spacing: 1.3px;
   text-transform: uppercase; color: var(--text-main);
-  background: rgba(198, 160, 82, 0.1);
-  border: 1px solid rgba(198, 160, 82, 0.36);
+  background: rgba(198, 160, 82, 0.055);
+  border: 1px solid rgba(198, 160, 82, 0.24);
   padding: clamp(7px, 0.9vh, 10px) clamp(15px, 1.6vw, 22px);
   border-radius: var(--radius-full);
   text-decoration: none; cursor: pointer;
   transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), color var(--transition-fast);
 }
 .profile-pill:hover {
-  background: rgba(198, 160, 82, 0.2);
-  border-color: var(--accent-gold-bright);
+  background: rgba(198, 160, 82, 0.12);
+  border-color: rgba(198, 160, 82, 0.48);
   color: #fff;
   transform: translateY(-1px);
 }
@@ -468,7 +468,7 @@ section {
   display: flex; align-items: center; gap: clamp(16px, 1.8vw, 26px);
   padding: clamp(22px, 3vh, 34px) clamp(24px, 2.6vw, 38px);
   border-radius: clamp(20px, 1.8vw, 26px);
-  background: linear-gradient(135deg, rgba(198, 160, 82, 0.14) 0%, rgba(16, 16, 23, 0.92) 58%);
+  background: linear-gradient(135deg, rgba(198, 160, 82, 0.055) 0%, rgba(13, 13, 18, 0.92) 52%);
   border: 1px solid var(--border-gold);
   box-shadow: var(--shadow-glass);
   overflow: hidden; text-decoration: none;
@@ -476,9 +476,9 @@ section {
 }
 .link-card:hover {
   transform: translateY(-2px);
-  background: linear-gradient(135deg, rgba(198, 160, 82, 0.22) 0%, rgba(22, 22, 30, 0.96) 58%);
-  border-color: var(--accent-gold-bright);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(198, 160, 82, 0.22);
+  background: linear-gradient(135deg, rgba(198, 160, 82, 0.11) 0%, rgba(19, 19, 26, 0.96) 54%);
+  border-color: rgba(198, 160, 82, 0.48);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(198, 160, 82, 0.14);
 }
 .link-card:active { transform: translateY(0) scale(0.99); }
 
@@ -488,9 +488,9 @@ section {
   content: '';
   position: absolute; top: 0; left: 0;
   width: 65%; height: 100%;
-  background: linear-gradient(105deg, transparent 20%, rgba(232, 197, 117, 0.14) 50%, transparent 80%);
+  background: linear-gradient(105deg, transparent 22%, rgba(232, 197, 117, 0.045) 50%, transparent 78%);
   transform: translate3d(-160%, 0, 0);
-  animation: cardShimmer 4.5s ease-in-out infinite;
+  animation: cardShimmer 6.5s ease-in-out infinite;
   will-change: transform;
   pointer-events: none;
 }
@@ -499,8 +499,8 @@ section {
   width: clamp(54px, 4.2vw, 68px);
   height: clamp(54px, 4.2vw, 68px);
   border-radius: 50%;
-  background: rgba(198, 160, 82, 0.12);
-  border: 1px solid rgba(198, 160, 82, 0.42);
+  background: rgba(198, 160, 82, 0.06);
+  border: 1px solid rgba(198, 160, 82, 0.24);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .link-icon img { width: clamp(28px, 2.2vw, 34px); height: clamp(28px, 2.2vw, 34px); object-fit: contain; }
@@ -542,7 +542,7 @@ section {
   position: relative; overflow: hidden;
   display: flex; align-items: center; gap: 12px;
   padding: 13px 16px; border-radius: var(--radius-md);
-  background: linear-gradient(135deg, rgba(198, 160, 82, 0.14) 0%, rgba(18, 18, 25, 0.92) 58%);
+  background: linear-gradient(135deg, rgba(198, 160, 82, 0.055) 0%, rgba(14, 14, 20, 0.92) 52%);
   border: 1px solid var(--border-gold);
   box-shadow: var(--shadow-glass);
   cursor: pointer; width: 100%; text-align: left; color: inherit; font: inherit;
@@ -550,14 +550,14 @@ section {
 }
 .address-card:hover {
   transform: translateY(-2px);
-  border-color: var(--accent-gold-bright);
-  background: linear-gradient(135deg, rgba(198, 160, 82, 0.22) 0%, rgba(22, 22, 30, 0.96) 58%);
+  border-color: rgba(198, 160, 82, 0.48);
+  background: linear-gradient(135deg, rgba(198, 160, 82, 0.11) 0%, rgba(19, 19, 26, 0.96) 54%);
 }
 
 .address-pin {
   width: 36px; height: 36px; border-radius: 50%;
-  background: rgba(198, 160, 82, 0.12);
-  border: 1px solid rgba(198, 160, 82, 0.42);
+  background: rgba(198, 160, 82, 0.06);
+  border: 1px solid rgba(198, 160, 82, 0.24);
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0; color: var(--accent-gold);
 }
@@ -568,7 +568,7 @@ section {
 .address-copy-hint {
   font-size: 0.7rem; font-weight: 700; color: var(--accent-gold);
   flex-shrink: 0; padding: 4px 8px; border-radius: var(--radius-full);
-  background: rgba(198, 160, 82, 0.12);
+  background: rgba(198, 160, 82, 0.08);
 }
 
 .maps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
@@ -576,7 +576,7 @@ section {
   position: relative; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; text-align: center;
   gap: 8px; padding: 16px 14px; border-radius: 18px;
-  background: linear-gradient(135deg, rgba(198, 160, 82, 0.14) 0%, rgba(16, 16, 23, 0.92) 58%);
+  background: linear-gradient(135deg, rgba(198, 160, 82, 0.055) 0%, rgba(13, 13, 18, 0.92) 52%);
   border: 1px solid var(--border-gold);
   box-shadow: var(--shadow-glass);
   text-decoration: none;
@@ -584,8 +584,8 @@ section {
 }
 .map-card:hover {
   transform: translateY(-2px);
-  background: linear-gradient(135deg, rgba(198, 160, 82, 0.22) 0%, rgba(22, 22, 30, 0.96) 58%);
-  border-color: var(--accent-gold-bright);
+  background: linear-gradient(135deg, rgba(198, 160, 82, 0.11) 0%, rgba(19, 19, 26, 0.96) 54%);
+  border-color: rgba(198, 160, 82, 0.48);
 }
 .map-card-title { font-size: 0.92rem; font-weight: 800; color: #fff; line-height: 1.2; }
 .map-card-sub { font-size: 0.73rem; color: var(--text-muted); margin-top: 2px; }
