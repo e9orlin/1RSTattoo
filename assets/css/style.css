@@ -240,14 +240,14 @@ section {
 
 .section-title {
   font-size: clamp(1.85rem, 4vw, 2.8rem); font-weight: 900;
-  line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 12px; color: #fff;
+  line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 6px; color: #fff;
 }
 
 .title-accent { color: var(--accent-gold); }
 
 .section-desc {
   font-size: 1rem; color: var(--text-muted);
-  max-width: 620px; margin: 0 auto 32px;
+  max-width: 620px; margin: 0 auto 18px;
 }
 
 .portfolio-section .container > .section-tag,
@@ -331,13 +331,17 @@ section {
   top: -120px;
   left: 0;
   right: 0;
-  bottom: -22px;
+  bottom: -44px;
   background: linear-gradient(
     to bottom,
-    rgba(3, 3, 5, 0.98) 0%,
-    rgba(3, 3, 5, 0.92) 66%,
-    rgba(3, 3, 5, 0.62) 84%,
-    transparent 100%
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.98) 54%,
+    rgba(0, 0, 0, 0.88) 66%,
+    rgba(0, 0, 0, 0.68) 76%,
+    rgba(0, 0, 0, 0.42) 84%,
+    rgba(0, 0, 0, 0.18) 92%,
+    rgba(0, 0, 0, 0.05) 97%,
+    rgba(0, 0, 0, 0) 100%
   );
   opacity: 0;
   transition: opacity 0.35s ease;
@@ -691,8 +695,8 @@ section {
 .tryon-controls-layer:not(.active-sketch) .tryon-handle { opacity: 0.4; }
 
 .tryon-minimal-app {
-  width: 100%; max-width: 1080px; margin: 28px auto 0;
-  display: flex; flex-direction: column; gap: 24px;
+  width: 100%; max-width: 1080px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 22px;
 }
 
 .tryon-steps-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }

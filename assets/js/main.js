@@ -315,7 +315,7 @@
       const targetElem = document.querySelector(targetId);
       if (targetElem) {
         e.preventDefault();
-        const headerH = stickyHeader ? (stickyHeader.offsetHeight + 18) : 76;
+        const headerH = stickyHeader ? Math.max(46, stickyHeader.offsetHeight - 16) : 54;
         const offsetPos = targetElem.getBoundingClientRect().top + window.pageYOffset - headerH;
         window.scrollTo({ top: offsetPos, behavior: "smooth" });
       }
