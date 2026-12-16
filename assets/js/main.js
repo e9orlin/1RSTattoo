@@ -4,11 +4,19 @@
 (function () {
   "use strict";
 
-  // 0. ALWAYS START AT TOP ON RELOAD
+  // 0. ALWAYS START AT TOP ON RELOAD (WITHOUT YANKING USER AFTER SCROLLING)
   if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
   }
+  let userInteracted = false;
+  const markInteracted = () => { userInteracted = true; };
+  window.addEventListener("touchstart", markInteracted, { passive: true, once: true });
+  window.addEventListener("wheel", markInteracted, { passive: true, once: true });
+  window.addEventListener("pointerdown", markInteracted, { passive: true, once: true });
+  window.addEventListener("keydown", markInteracted, { passive: true, once: true });
+
   function forceScrollTop() {
+    if (userInteracted) return;
     if (window.location.hash && window.location.hash !== "#top") return;
     try {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -17,18 +25,14 @@
     }
   }
   forceScrollTop();
-  window.addEventListener("load", () => {
+  requestAnimationFrame(() => {
     forceScrollTop();
-    handleScroll();
-    setTimeout(() => {
-      forceScrollTop();
-      handleScroll();
-    }, 0);
+    if (typeof applyScrollState === "function") applyScrollState();
   });
   window.addEventListener("pageshow", e => {
-    if (e.persisted) {
+    if (e.persisted && !userInteracted) {
       forceScrollTop();
-      handleScroll();
+      if (typeof applyScrollState === "function") applyScrollState();
     }
   });
 
