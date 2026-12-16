@@ -485,27 +485,51 @@
      HD DOWNLOAD — composites all sketches
   =================================================================== */
   if (btnDownload) {
+    var downloadLabel = btnDownload.querySelector("span");
+    var downloadResetTimer = null;
+
+    function setDownloadState(text, disabled) {
+      if (downloadLabel) downloadLabel.textContent = text;
+      btnDownload.disabled = Boolean(disabled);
+    }
+
+    function showDownloadDone() {
+      setDownloadState("✓ Сохранено (1RSTattoo.jpg)", false);
+      clearTimeout(downloadResetTimer);
+      downloadResetTimer = setTimeout(function () {
+        setDownloadState("Скачать результат", false);
+      }, 3200);
+    }
+
     btnDownload.addEventListener("click", function () {
       if (!hasBody)           { alert("Сначала загрузите фото тела."); return; }
       if (!sketches.length)   { alert("Добавьте хотя бы один эскиз."); return; }
 
+      setDownloadState("Сохраняем...", true);
+
       var bodyEl = new Image();
       bodyEl.onload = function () {
-        // Ограничиваем размер холста до 2048px, чтобы iOS Safari не падал на 12-48MP фото
-        var maxSide = 2048;
-        var exportScale = Math.min(1, maxSide / Math.max(bodyEl.naturalWidth, bodyEl.naturalHeight));
+        // Полное качество до 12.5 МП (безопасно для лимита памяти iOS Safari 16.7 МП)
+        var maxPixels = 12500000;
+        var totalPixels = bodyEl.naturalWidth * bodyEl.naturalHeight;
+        var exportScale = totalPixels > maxPixels ? Math.sqrt(maxPixels / totalPixels) : 1;
         var ow = Math.round(bodyEl.naturalWidth * exportScale);
         var oh = Math.round(bodyEl.naturalHeight * exportScale);
         var canvas = document.createElement("canvas");
         canvas.width = ow; canvas.height = oh;
         var ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
         ctx.drawImage(bodyEl, 0, 0, ow, oh);
 
         function triggerDownload() {
           var fileName = "1RSTattoo.jpg";
           if (canvas.toBlob) {
             canvas.toBlob(function (blob) {
-              if (!blob) return;
+              if (!blob) {
+                setDownloadState("Скачать результат", false);
+                return;
+              }
 
               // On mobile browsers (iOS Safari / Android Chrome), use native Share Sheet if file sharing is supported
               var isTouchDevice = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
@@ -513,7 +537,9 @@
                 try {
                   var file = new File([blob], fileName, { type: "image/jpeg" });
                   if (navigator.canShare({ files: [file] })) {
-                    navigator.share({ files: [file], title: "1RS Tattoo Studio" }).catch(function () {});
+                    navigator.share({ files: [file], title: "1RS Tattoo Studio" })
+                      .then(showDownloadDone)
+                      .catch(function () { setDownloadState("Скачать результат", false); });
                     return;
                   }
                 } catch (e) {}
@@ -528,13 +554,15 @@
               document.body.appendChild(a);
               a.click();
               document.body.removeChild(a);
+              showDownloadDone();
               setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
-            }, "image/jpeg", 0.92);
+            }, "image/jpeg", 0.98);
           } else {
             var a = document.createElement("a");
             a.download = fileName;
-            a.href = canvas.toDataURL("image/jpeg", 0.92);
+            a.href = canvas.toDataURL("image/jpeg", 0.98);
             document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            showDownloadDone();
           }
         }
 

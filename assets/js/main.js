@@ -19,18 +19,16 @@
     document.querySelectorAll(".fade-in-up").forEach(el => el.classList.add("visible"));
   }, 1800);
 
-  // 2. COMPACT STICKY HEADER & SCROLLSPY
+  // 2. STICKY HEADER SMOOTH DOCK & SCROLLSPY
   const stickyHeader = document.getElementById("sticky-header");
-  const hubLogo = document.querySelector(".hub-brand-logo");
   const navLinks = document.querySelectorAll(".nav-menu .nav-link");
   const sections = document.querySelectorAll("section[id]");
 
   function handleScroll() {
     const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-    const shouldShow = hubLogo ? hubLogo.getBoundingClientRect().top <= 12 : scrollY > 40;
 
     if (stickyHeader) {
-      stickyHeader.classList.toggle("is-visible", shouldShow);
+      stickyHeader.classList.toggle("is-scrolled", scrollY > 12);
     }
 
     let activeId = "";
