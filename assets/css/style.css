@@ -3,7 +3,7 @@
    ========================================================================== */
 
 :root {
-  --bg-dark: #131319;
+  --bg-dark: #0b0b0f;
   --bg-card: rgba(13, 13, 18, 0.85);
   --border-glass: rgba(255, 255, 255, 0.08);
   --border-glass-bright: rgba(255, 255, 255, 0.16);
@@ -90,7 +90,7 @@ a { color: inherit; }
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  background: #131319;
+  background: #0b0b0f;
   isolation: isolate;
 }
 
@@ -138,11 +138,11 @@ a { color: inherit; }
     120deg,
     #000000 0%,
     #000000 41%,
-    #1c1c24 46%,
-    #2e2e38 49%,
-    #3c3423 50%,
-    #2a2a33 51.5%,
-    #191920 55%,
+    #18181f 46%,
+    #282831 49%,
+    #342d1f 50%,
+    #24242c 51.5%,
+    #15151b 55%,
     #000000 59%,
     #000000 100%
   );
@@ -788,7 +788,7 @@ section {
 
 /* ===== FOOTER (CENTERED) ===== */
 .site-footer {
-  background: linear-gradient(to bottom, transparent 0%, rgba(19, 19, 25, 0.65) 45%, #131319 100%);
+  background: linear-gradient(to bottom, transparent 0%, rgba(11, 11, 15, 0.65) 45%, #0b0b0f 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   padding: 48px 0 max(36px, env(safe-area-inset-bottom));
   position: relative; z-index: 10;
