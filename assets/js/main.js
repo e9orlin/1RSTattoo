@@ -4,6 +4,34 @@
 (function () {
   "use strict";
 
+  // 0. ALWAYS START AT TOP ON RELOAD
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+  function forceScrollTop() {
+    if (window.location.hash && window.location.hash !== "#top") return;
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    } catch (e) {
+      window.scrollTo(0, 0);
+    }
+  }
+  forceScrollTop();
+  window.addEventListener("load", () => {
+    forceScrollTop();
+    handleScroll();
+    setTimeout(() => {
+      forceScrollTop();
+      handleScroll();
+    }, 0);
+  });
+  window.addEventListener("pageshow", e => {
+    if (e.persisted) {
+      forceScrollTop();
+      handleScroll();
+    }
+  });
+
   // 1. SCROLL REVEAL ANIMATIONS
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {

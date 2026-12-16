@@ -21,6 +21,12 @@
   <meta property="og:url" content="https://1rstattoo.ru/">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#000000">
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (!location.hash || location.hash === "#top") {
+      try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
+    }
+  </script>
 </head>
 <body id="top">
   <div class="bg-lacquer-art" aria-hidden="true">
@@ -329,7 +335,7 @@
 
   <!-- Scripts -->
   <script src="works/list.js?v=3"></script>
-  <script src="assets/js/main.js?v=7"></script>
+  <script src="assets/js/main.js?v=8"></script>
   <script src="assets/js/tryon.js?v=6"></script>
 </body>
 </html>
