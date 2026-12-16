@@ -140,8 +140,8 @@ a { color: inherit; }
 }
 
 @keyframes cardShimmer {
-  0%, 60% { left: -120%; }
-  100% { left: 160%; }
+  0%, 58% { transform: translate3d(-160%, 0, 0); }
+  100% { transform: translate3d(280%, 0, 0); }
 }
 
 @keyframes bounceDown {
@@ -304,12 +304,11 @@ section {
 
 /* ===== FIRST SCREEN: LINKS HUB ===== */
 .hub-screen {
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px 16px 36px;
+  padding: 36px 16px 40px;
 }
 
 .links-shell {
@@ -381,10 +380,8 @@ section {
 .link-card {
   position: relative;
   display: flex; align-items: center; gap: 15px;
-  padding: 14px 18px; border-radius: 18px;
-  background: linear-gradient(135deg, rgba(198, 160, 82, 0.14) 0%, rgba(18, 18, 25, 0.92) 58%);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  padding: 15px 18px; border-radius: 18px;
+  background: linear-gradient(135deg, rgba(198, 160, 82, 0.14) 0%, rgba(16, 16, 23, 0.92) 58%);
   border: 1px solid var(--border-gold);
   box-shadow: var(--shadow-glass);
   overflow: hidden; text-decoration: none;
@@ -402,10 +399,12 @@ section {
 .map-card::after,
 .address-card::after {
   content: '';
-  position: absolute; top: 0; left: -120%;
+  position: absolute; top: 0; left: 0;
   width: 65%; height: 100%;
   background: linear-gradient(105deg, transparent 20%, rgba(232, 197, 117, 0.14) 50%, transparent 80%);
+  transform: translate3d(-160%, 0, 0);
   animation: cardShimmer 4.5s ease-in-out infinite;
+  will-change: transform;
   pointer-events: none;
 }
 
@@ -487,10 +486,8 @@ section {
 .map-card {
   position: relative; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  gap: 8px; padding: 14px 12px; border-radius: 18px;
-  background: linear-gradient(135deg, rgba(198, 160, 82, 0.14) 0%, rgba(18, 18, 25, 0.92) 58%);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  gap: 8px; padding: 16px 14px; border-radius: 18px;
+  background: linear-gradient(135deg, rgba(198, 160, 82, 0.14) 0%, rgba(16, 16, 23, 0.92) 58%);
   border: 1px solid var(--border-gold);
   box-shadow: var(--shadow-glass);
   text-decoration: none;
@@ -519,6 +516,25 @@ section {
   background: rgba(198, 160, 82, 0.1); transform: translateY(2px);
 }
 .hub-scroll-btn svg { color: var(--accent-gold); animation: bounceDown 2s ease-in-out infinite; }
+
+/* ===== LOCATION SECTION ===== */
+.location-section {
+  padding: 64px 0;
+}
+.location-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.location-head {
+  text-align: center;
+  margin-bottom: 6px;
+}
+.location-head .section-title {
+  margin-bottom: 0;
+}
 
 /* ===== WORKS GRID ===== */
 .works-grid {
@@ -837,132 +853,30 @@ section {
   section { padding: 52px 0; }
   .site-header--compact .nav-menu--compact { display: none; }
 
-  /* Compact first-screen hub so everything fits cleanly on one phone screen */
   .hub-screen {
-    padding: 12px 14px 16px;
+    padding: 24px 14px 28px;
   }
   .links-shell {
-    gap: 9px;
-  }
-  .profile-header {
-    gap: 5px;
+    gap: 16px;
   }
   .profile-avatar-link {
-    width: 64px;
-    height: 64px;
-    padding: 4px;
-  }
-  .profile-avatar-inner {
-    padding: 8px;
-  }
-  .profile-title {
-    font-size: 1.15rem;
-    letter-spacing: 2px;
-  }
-  .profile-sub {
-    font-size: 0.62rem;
-    letter-spacing: 4px;
-    padding-left: 4px;
-  }
-  .profile-pill {
-    font-size: 0.64rem;
-    padding: 3px 11px;
-    letter-spacing: 1.1px;
-  }
-  .links-stack {
-    gap: 7px;
+    width: 82px;
+    height: 82px;
   }
   .link-card {
-    padding: 9px 12px;
-    gap: 11px;
-    border-radius: 14px;
+    padding: 13px 15px;
+    gap: 13px;
+    border-radius: 16px;
   }
-  .link-icon {
-    width: 36px;
-    height: 36px;
-  }
-  .link-icon img {
-    width: 20px;
-    height: 20px;
-  }
-  .link-icon svg {
-    width: 18px;
-    height: 18px;
-  }
-  .link-tag {
-    font-size: 0.58rem;
-    letter-spacing: 1.1px;
-    margin-bottom: 1px;
-  }
-  .link-title {
-    font-size: 0.9rem;
-  }
-  .link-desc {
-    font-size: 0.72rem;
-    margin-top: 1px;
-    line-height: 1.25;
-  }
-  .link-arrow {
-    font-size: 1.05rem;
-  }
-  .group-label {
-    font-size: 0.62rem;
-    margin: 0 0 -3px;
-  }
-  .address-card {
-    padding: 9px 12px;
-    gap: 10px;
-    border-radius: 12px;
-  }
-  .address-pin {
-    width: 32px;
-    height: 32px;
-  }
-  .address-pin svg {
-    width: 15px;
-    height: 15px;
-  }
-  .address-main {
-    font-size: 0.8rem;
-  }
-  .address-meta {
-    font-size: 0.68rem;
-  }
-  .address-copy-hint {
-    font-size: 0.64rem;
-    padding: 3px 7px;
-  }
-  .maps-grid {
-    gap: 8px;
+  .location-section {
+    padding: 48px 0;
   }
   .map-card {
     flex-direction: row;
     text-align: left;
-    padding: 9px 10px;
-    gap: 9px;
-    border-radius: 14px;
-  }
-  .map-card .link-icon {
-    width: 34px;
-    height: 34px;
-  }
-  .map-card .link-icon img {
-    width: 19px;
-    height: 19px;
-  }
-  .map-card-title {
-    font-size: 0.82rem;
-  }
-  .map-card-sub {
-    font-size: 0.66rem;
-    margin-top: 1px;
-  }
-  .hub-scroll-wrap {
-    padding-top: 2px;
-  }
-  .hub-scroll-btn {
-    padding: 7px 14px;
-    font-size: 0.76rem;
+    padding: 12px 14px;
+    gap: 11px;
+    border-radius: 16px;
   }
 
   /* 3 cards per row on mobile */

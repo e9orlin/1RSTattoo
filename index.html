@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
 
   <meta property="og:title" content="1RS Tattoo Studio — Тату студия в Новосибирске">
   <meta property="og:description" content="Все ссылки студии, галерея работ и онлайн-примерка эскиза татуировки.">
@@ -51,6 +51,7 @@
             Примерка <span class="nav-badge-pill">NEW</span>
           </a>
         </li>
+        <li><a href="#location" class="nav-link">Как найти</a></li>
       </ul>
     </div>
   </header>
@@ -139,55 +140,6 @@
           <span class="link-arrow" aria-hidden="true">→</span>
         </a>
       </nav>
-
-      <!-- Location & Maps -->
-      <div class="group-label">Как нас найти</div>
-
-      <button type="button" class="address-card" id="copy-address-btn" data-address="Новосибирск, ул. Ольги Жилиной 73/1" title="Скопировать адрес">
-        <span class="address-pin" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-            <circle cx="12" cy="10" r="3"/>
-          </svg>
-        </span>
-        <span class="address-text">
-          <span class="address-main">ул. Ольги Жилиной 73/1</span>
-          <span class="address-meta">2 мин от м. Маршала Покрышкина</span>
-        </span>
-        <span class="address-copy-hint" id="copy-address-hint">Копировать</span>
-      </button>
-
-      <div class="maps-grid">
-        <a href="https://2gis.ru/novosibirsk/search/1RS%20%D1%82%D0%B0%D1%82%D1%83/firm/70000001119409123/82.932116%2C55.044778?m=82.932118%2C55.044769%2F18" target="_blank" rel="noopener noreferrer" class="map-card">
-          <div class="link-icon">
-            <img src="2Gis%20logo.png" alt="2GIS">
-          </div>
-          <div>
-            <div class="map-card-title">2GIS</div>
-            <div class="map-card-sub">Маршрут и отзывы</div>
-          </div>
-        </a>
-
-        <a href="https://yandex.ru/maps/-/CXXNfCpp" target="_blank" rel="noopener noreferrer" class="map-card">
-          <div class="link-icon">
-            <img src="Yandex-Maps%20logo.png" alt="Яндекс Карты">
-          </div>
-          <div>
-            <div class="map-card-title">Яндекс Карты</div>
-            <div class="map-card-sub">Проезд и рейтинг</div>
-          </div>
-        </a>
-      </div>
-
-      <!-- Scroll Down CTA -->
-      <div class="hub-scroll-wrap">
-        <a href="#portfolio" class="hub-scroll-btn">
-          <span>Работы студии и примерка</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
-        </a>
-      </div>
     </div>
   </section>
 
@@ -299,6 +251,56 @@
     </div>
   </section>
 
+  <div class="section-divider"></div>
+
+  <!-- ========== LOCATION & MAPS ========== -->
+  <section class="location-section" id="location">
+    <div class="container">
+      <div class="location-shell fade-in-up">
+        <div class="location-head">
+          <div class="section-tag">АДРЕС И МАРШРУТ</div>
+          <h2 class="section-title">Как нас <span class="title-accent">найти</span></h2>
+        </div>
+
+        <button type="button" class="address-card" id="copy-address-btn" data-address="Новосибирск, ул. Ольги Жилиной 73/1" title="Скопировать адрес">
+          <span class="address-pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </span>
+          <span class="address-text">
+            <span class="address-main">ул. Ольги Жилиной 73/1</span>
+            <span class="address-meta">2 мин от м. Маршала Покрышкина</span>
+          </span>
+          <span class="address-copy-hint" id="copy-address-hint">Копировать</span>
+        </button>
+
+        <div class="maps-grid">
+          <a href="https://2gis.ru/novosibirsk/search/1RS%20%D1%82%D0%B0%D1%82%D1%83/firm/70000001119409123/82.932116%2C55.044778?m=82.932118%2C55.044769%2F18" target="_blank" rel="noopener noreferrer" class="map-card">
+            <div class="link-icon">
+              <img src="2Gis%20logo.png" alt="2GIS">
+            </div>
+            <div>
+              <div class="map-card-title">2GIS</div>
+              <div class="map-card-sub">Маршрут и отзывы</div>
+            </div>
+          </a>
+
+          <a href="https://yandex.ru/maps/-/CXXNfCpp" target="_blank" rel="noopener noreferrer" class="map-card">
+            <div class="link-icon">
+              <img src="Yandex-Maps%20logo.png" alt="Яндекс Карты">
+            </div>
+            <div>
+              <div class="map-card-title">Яндекс Карты</div>
+              <div class="map-card-sub">Проезд и рейтинг</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ========== FOOTER ========== -->
   <footer class="site-footer">
     <div class="container footer-container">
@@ -316,6 +318,7 @@
         <a href="#top" class="footer-link">Ссылки</a>
         <a href="#portfolio" class="footer-link">Работы</a>
         <a href="#tryon" class="footer-link">Примерка</a>
+        <a href="#location" class="footer-link">Как найти</a>
       </div>
 
       <p class="footer-copy">© 2026 1RS Tattoo Studio • Новосибирск</p>
