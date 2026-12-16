@@ -3,7 +3,7 @@
    ========================================================================== */
 
 :root {
-  --bg-dark: #000000;
+  --bg-dark: #131319;
   --bg-card: rgba(13, 13, 18, 0.85);
   --border-glass: rgba(255, 255, 255, 0.08);
   --border-glass-bright: rgba(255, 255, 255, 0.16);
@@ -80,18 +80,40 @@ a { color: inherit; }
 .dark-vignette {
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.9);
+  box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.68);
   pointer-events: none;
 }
 
-/* Spot-UV Glossy Lacquer Background (GPU-only transform, zero CPU repaints) */
+/* Spot-UV Glossy Black Lacquer on Matte Dark-Grey Background */
 .bg-lacquer-art {
   position: absolute;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  background: #000000;
+  background: #131319;
   isolation: isolate;
+}
+
+/* Inverted art multiplied onto dark grey -> pure black art silhouette visible without sheen */
+.bg-lacquer-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  filter: invert(1);
+  mix-blend-mode: multiply;
+}
+
+/* Glossy specular sheen isolated strictly onto the artwork strokes */
+.bg-lacquer-gloss {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  mix-blend-mode: screen;
+  background: #000000;
 }
 
 .bg-lacquer-img {
@@ -116,11 +138,11 @@ a { color: inherit; }
     120deg,
     #000000 0%,
     #000000 41%,
-    #16161c 46%,
-    #24242b 49%,
-    #2d271a 50%,
-    #202026 51.5%,
-    #141419 55%,
+    #1c1c24 46%,
+    #2e2e38 49%,
+    #3c3423 50%,
+    #2a2a33 51.5%,
+    #191920 55%,
     #000000 59%,
     #000000 100%
   );
@@ -766,7 +788,7 @@ section {
 
 /* ===== FOOTER (CENTERED) ===== */
 .site-footer {
-  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 45%, #000000 100%);
+  background: linear-gradient(to bottom, transparent 0%, rgba(19, 19, 25, 0.65) 45%, #131319 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   padding: 48px 0 max(36px, env(safe-area-inset-bottom));
   position: relative; z-index: 10;
