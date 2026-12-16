@@ -19,31 +19,14 @@
     document.querySelectorAll(".fade-in-up").forEach(el => el.classList.add("visible"));
   }, 1800);
 
-  // 2. STICKY HEADER SMOOTH DOCK & SCROLLSPY
+  // 2. FIXED HEADER SCROLL STATE
   const stickyHeader = document.getElementById("sticky-header");
-  const navLinks = document.querySelectorAll(".nav-menu .nav-link");
-  const sections = document.querySelectorAll("section[id]");
 
   function handleScroll() {
     const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-
     if (stickyHeader) {
       stickyHeader.classList.toggle("is-scrolled", scrollY > 12);
     }
-
-    let activeId = "";
-    sections.forEach(sec => {
-      const top = sec.offsetTop - 140;
-      if (scrollY >= top && scrollY < top + sec.offsetHeight) {
-        activeId = sec.getAttribute("id");
-      }
-    });
-
-    navLinks.forEach(link => {
-      const href = link.getAttribute("href");
-      const isMatch = (activeId === "links" && href === "#top") || (activeId && href === "#" + activeId);
-      link.classList.toggle("active", Boolean(isMatch));
-    });
   }
 
   window.addEventListener("scroll", handleScroll, { passive: true });
