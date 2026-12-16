@@ -299,27 +299,31 @@ section {
 .btn-large { padding: 14px 28px; font-size: 0.98rem; }
 .btn-sm { padding: 8px 18px; font-size: 0.84rem; }
 
-/* ===== FIXED TOP HEADER (FLOATING AT TOP SO iOS 26 SAFARI KEEPS TOP BAR TRANSLUCENT) ===== */
+/* ===== FLOATING CENTERED LOGO HEADER (ZERO FULL-WIDTH BLACK BAR ON TOP) ===== */
 .site-header {
   position: fixed;
-  top: 0;
+  top: max(10px, env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
   width: fit-content;
   z-index: 1000;
-  padding: max(12px, env(safe-area-inset-top)) 20px 12px;
-  background: rgba(7, 7, 10, 0);
-  border-bottom: 1px solid transparent;
-  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  padding: 6px 18px;
+  border-radius: var(--radius-full);
+  background: rgba(10, 10, 14, 0);
+  border: 1px solid transparent;
+  transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .site-header.is-scrolled {
-  width: 100%;
-  padding-left: 0;
-  padding-right: 0;
-  background: rgba(7, 7, 10, 0.92);
-  border-bottom-color: var(--border-glass);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.72);
+  background: rgba(10, 10, 14, 0.84);
+  border-color: rgba(198, 160, 82, 0.32);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72);
+}
+
+.site-header .container.nav-container {
+  padding: 0;
+  width: auto;
+  min-height: 0;
 }
 
 .nav-container {
