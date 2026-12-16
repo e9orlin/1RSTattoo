@@ -3,31 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>1RS Tattoo Studio — Премиальная тату студия в Новосибирске | Авторские татуировки</title>
-  <meta name="description" content="Премиальная студия авторской татуировки 1RS Tattoo Studio в Новосибирске. Медицинская стерильность, опытные мастера-резиденты, индивидуальные эскизы и виртуальная онлайн-примерка тату на вашем теле.">
+  <title>1RS Tattoo Studio — Тату студия в Новосибирске</title>
+  <meta name="description" content="1RS Tattoo Studio в Новосибирске: запись в Telegram, работы мастеров, Instagram, 2GIS, Яндекс Карты и онлайн-примерка эскиза татуировки.">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <!-- Core Styles -->
   <link rel="stylesheet" href="assets/css/style.css">
 
-  <meta property="og:title" content="1RS Tattoo Studio — Премиальная тату студия в Новосибирске">
-  <meta property="og:description" content="Безупречная художественная эстетика, хирургическая стерильность по СанПиН и удобная онлайн-примерка татуировки.">
+  <meta property="og:title" content="1RS Tattoo Studio — Тату студия в Новосибирске">
+  <meta property="og:description" content="Все ссылки студии, галерея работ и онлайн-примерка эскиза татуировки.">
   <meta property="og:image" content="https://1rstattoo.ru/assets/images/logo-tight.jpg">
+  <meta property="og:url" content="https://1rstattoo.ru/">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#060609">
+  <meta name="theme-color" content="#060608">
 </head>
 <body id="top">
-  <!-- ========== HEADER ========== -->
-  <header class="site-header">
+  <div class="static-ambient-glow" aria-hidden="true"></div>
+  <div class="bg-lacquer-art" aria-hidden="true">
+    <img src="assets/images/bg-vector.svg" alt="" class="bg-lacquer-img">
+    <div class="bg-lacquer-sheen"></div>
+  </div>
+  <div class="dark-vignette" aria-hidden="true"></div>
+
+  <!-- Compact Sticky Bar (appears after scrolling past the links hub) -->
+  <header class="site-header site-header--compact" id="sticky-header">
     <div class="container nav-container">
-      <a href="#top" class="brand-logo" title="1RS Tattoo Studio Новосибирск">
+      <a href="#top" class="brand-logo" title="Наверх к ссылкам">
         <img src="assets/images/logo-transparent.png" alt="1RS TATTOO STUDIO" onerror="this.src='logo.jpg'">
         <div class="brand-title">
           <span class="brand-name">TATTOO</span>
@@ -37,543 +43,169 @@
         </div>
       </a>
 
-      <ul class="nav-menu">
-        <li><a href="#about" class="nav-link">О&nbsp;студии</a></li>
-        <li><a href="#masters" class="nav-link">Мастера</a></li>
+      <ul class="nav-menu nav-menu--compact">
+        <li><a href="#top" class="nav-link">Ссылки</a></li>
         <li><a href="#portfolio" class="nav-link">Работы</a></li>
         <li>
           <a href="#tryon" class="nav-link">
-            Примерка&nbsp;эскиза <span class="nav-badge-pill">NEW</span>
+            Примерка <span class="nav-badge-pill">NEW</span>
           </a>
         </li>
-        <li><a href="#reviews" class="nav-link">Отзывы</a></li>
-        <li><a href="#faq" class="nav-link">FAQ</a></li>
-        <li><a href="#contact" class="nav-link">Контакты</a></li>
       </ul>
-
-      <div class="nav-actions">
-        <div class="social-pills">
-          <a href="https://vk.com/1rstattoo" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Мы ВКонтакте">
-            <img src="vk logo.png" alt="VK" style="width: 20px; height: 20px; object-fit: contain;">
-          </a>
-          <a href="https://t.me/tattoo1rs" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Telegram студии">
-            <img src="Telegram logo.png" alt="Telegram" style="width: 20px; height: 20px; object-fit: contain;">
-          </a>
-          <a href="https://instagram.com/1rstattoo" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Мы в Instagram">
-            <img src="instagram logo.png" alt="Instagram" style="width: 20px; height: 20px; object-fit: contain;">
-          </a>
-        </div>
-        <a href="https://t.me/tattoo1rs" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-glow">
-          <span>Чат в Telegram</span>
-        </a>
-      </div>
-
-      <button class="mobile-toggle" aria-label="Открыть меню">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </button>
     </div>
   </header>
 
-  <!-- Global Smoke -->
-  <div class="global-smoke-container" aria-hidden="true">
-    <div class="smoke-puff" style="top: 0; left: 0; animation-delay: 0s;"></div>
-    <div class="smoke-puff" style="top: 20%; left: 40%; animation-delay: -5s;"></div>
-    <div class="smoke-puff" style="top: 60%; left: 10%; animation-delay: -10s;"></div>
-  </div>
+  <!-- ========== FIRST SCREEN: LINKS HUB ========== -->
+  <section class="hub-screen" id="links">
+    <div class="links-shell">
+      <div class="profile-header">
+        <a href="#top" class="profile-avatar-link" title="1RS Tattoo Studio">
+          <div class="profile-avatar-inner">
+            <img src="assets/images/logo-transparent.png" alt="1RS Tattoo Studio" onerror="this.src='logo.jpg'">
+          </div>
+        </a>
 
-  <!-- Mobile Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer">
-    <ul class="mobile-nav-list">
-      <li><a href="#about" class="mobile-nav-link">О студии</a></li>
-      <li><a href="#masters" class="mobile-nav-link">Мастера</a></li>
-      <li><a href="#portfolio" class="mobile-nav-link">Работы</a></li>
-      <li><a href="#tryon" class="mobile-nav-link">Примерка эскиза</a></li>
-      <li><a href="#reviews" class="mobile-nav-link">Отзывы</a></li>
-      <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
-      <li><a href="#contact" class="mobile-nav-link">Контакты</a></li>
-    </ul>
-    <div class="mobile-drawer-actions">
-      <a href="https://t.me/tattoo1rs" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
-        <span>Написать в Telegram</span>
-      </a>
-      <a href="https://vk.com/1rstattoo" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-full" style="margin-top:10px;">
-        <span>Сообщество ВКонтакте</span>
-      </a>
-    </div>
-  </div>
-
-  <!-- ========== HERO ========== -->
-  <section class="hero-section" id="hero">
-    <div class="hero-bg-layer" aria-hidden="true">
-    </div>
-
-    <div class="container hero-container">
-      <div class="hero-content fade-in-up">
-        <div class="hero-pill-badge">
-          <span class="hero-pill-dot"></span>
-          <span>1RS TATTOO STUDIO // НОВОСИБИРСК</span>
+        <div class="profile-brand">
+          <h1 class="profile-title">TATTOO</h1>
+          <span class="profile-sub">STUDIO</span>
         </div>
 
-        <h1 class="hero-title">
-          Твоя история,<br><span class="hero-title-highlight">воплощенная в искусстве</span>
-        </h1>
-
-        <p class="hero-subtitle fade-in-up delay-1">
-          Премиальная студия авторской татуировки в Новосибирске. Безупречная художественная эстетика, стерильность и одноразовые расходные материалы, создание эксклюзивных проектов.
-        </p>
-
-        <div class="hero-buttons fade-in-up delay-2">
-          <a href="https://t.me/tattoo1rs" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large btn-glow">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
-            <span>Написать в Telegram</span>
-          </a>
-          <a href="#tryon" class="btn btn-glass btn-large">
-            <span>Онлайн-примерка эскиза</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
+        <div class="profile-pill">
+          <span class="profile-pill-dot" aria-hidden="true"></span>
+          <span>Новосибирск • Авторские тату</span>
         </div>
+      </div>
 
-        <div class="hero-stats-row fade-in-up delay-3">
-          <div class="hero-stat-card">
-            <div class="stat-number" data-target="15">0</div>
-            <div class="stat-label">ЛЕТ ОПЫТА</div>
+      <!-- Social & Try-on Links -->
+      <nav class="links-stack" aria-label="Соцсети и разделы 1RS Tattoo Studio">
+        <a href="https://t.me/tattoo1rs" target="_blank" rel="noopener noreferrer" class="link-card">
+          <div class="link-icon">
+            <img src="Telegram logo.png" alt="Telegram">
           </div>
-          <div class="hero-stat-card">
-            <div class="stat-number" data-target="3200">0</div>
-            <div class="stat-label">ГОТОВЫХ ТАТУ</div>
+          <div class="link-body">
+            <span class="link-tag">Быстрый ответ • Запись</span>
+            <div class="link-title-row">
+              <span class="link-title">Телеграм</span>
+            </div>
+            <p class="link-desc">Консультация и расчет стоимости</p>
           </div>
-          <div class="hero-stat-card">
-            <div class="stat-number" data-target="100">0</div>
-            <div class="stat-label">СТЕРИЛЬНОСТЬ</div>
+          <span class="link-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="https://vk.com/1rstattoo" target="_blank" rel="noopener noreferrer" class="link-card">
+          <div class="link-icon">
+            <img src="vk logo.png" alt="ВКонтакте">
           </div>
-          <div class="hero-stat-card">
-            <div class="stat-number" data-target="49">0</div>
-            <div class="stat-label">РЕЙТИНГ 2GIS & ЯНДЕКС</div>
+          <div class="link-body">
+            <span class="link-tag">ВКонтакте • Портфолио</span>
+            <div class="link-title-row">
+              <span class="link-title">Работы мастеров</span>
+            </div>
+            <p class="link-desc">Более 2000 готовых татуировок</p>
           </div>
-        </div>
+          <span class="link-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="https://instagram.com/1rstattoo" target="_blank" rel="noopener noreferrer" class="link-card">
+          <div class="link-icon">
+            <img src="instagram logo.png" alt="Instagram">
+          </div>
+          <div class="link-body">
+            <span class="link-tag">Социальная сеть</span>
+            <div class="link-title-row">
+              <span class="link-title">Инстаграм</span>
+            </div>
+            <p class="link-desc">Актуальные проекты и атмосфера</p>
+          </div>
+          <span class="link-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="#tryon" class="link-card">
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div class="link-body">
+            <span class="link-tag">Онлайн-сервис на сайте</span>
+            <div class="link-title-row">
+              <span class="link-title">Примерка эскиза</span>
+              <span class="link-badge">NEW</span>
+            </div>
+            <p class="link-desc">Посмотрите, как тату будет смотреться на теле</p>
+          </div>
+          <span class="link-arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+
+      <!-- Location & Maps -->
+      <div class="group-label">Как нас найти</div>
+
+      <button type="button" class="address-card" id="copy-address-btn" data-address="Новосибирск, ул. Ольги Жилиной 73/1" title="Скопировать адрес">
+        <span class="address-pin" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </span>
+        <span class="address-text">
+          <span class="address-main">ул. Ольги Жилиной 73/1</span>
+          <span class="address-meta">2 мин от м. Маршала Покрышкина</span>
+        </span>
+        <span class="address-copy-hint" id="copy-address-hint">Копировать</span>
+      </button>
+
+      <div class="maps-grid">
+        <a href="https://2gis.ru/novosibirsk/search/1RS%20%D1%82%D0%B0%D1%82%D1%83/firm/70000001119409123/82.932116%2C55.044778?m=82.932118%2C55.044769%2F18" target="_blank" rel="noopener noreferrer" class="map-card">
+          <div class="link-icon">
+            <img src="2Gis logo.png" alt="2GIS">
+          </div>
+          <div>
+            <div class="map-card-title">2GIS</div>
+            <div class="map-card-sub">Маршрут и отзывы</div>
+          </div>
+        </a>
+
+        <a href="https://yandex.ru/maps/-/CXXNfCpp" target="_blank" rel="noopener noreferrer" class="map-card">
+          <div class="link-icon">
+            <img src="Yandex-Maps logo.png" alt="Яндекс Карты">
+          </div>
+          <div>
+            <div class="map-card-title">Яндекс Карты</div>
+            <div class="map-card-sub">Проезд и рейтинг</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Scroll Down CTA -->
+      <div class="hub-scroll-wrap">
+        <a href="#portfolio" class="hub-scroll-btn">
+          <span>Работы студии и примерка</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </a>
       </div>
     </div>
   </section>
 
   <div class="section-divider"></div>
 
-  <!-- ========== ABOUT ========== -->
-  <section id="about" class="about-section">
-    <div class="container">
-      <div class="section-tag fade-in-up">ФИЛОСОФИЯ И СТАНДАРТЫ 1RS</div>
-      <h2 class="section-title fade-in-up">Искусство, которому <span class="title-accent">доверяют тело</span></h2>
-      <p class="section-desc fade-in-up">
-        1RS — студия нового поколения в Новосибирске. Мы объединили художественную смелость, строгие медицинские регламенты дезинфекции и сервис высочайшего класса.
-      </p>
-
-      <div class="standards-grid">
-        <div class="glass-panel standard-card fade-in-up">
-          <div class="standard-icon-box">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <h3>Авторский эскиз</h3>
-          <p>Мы не копируем шаблонные картинки из интернета. Каждый проект создается индивидуально с учетом анатомии, пластики тела и вашей персональной задумки.</p>
-        </div>
-
-        <div class="glass-panel standard-card fade-in-up delay-1">
-          <div class="standard-icon-box">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>Хирургическая стерильность</h3>
-          <p>Строгий контроль стерильности: используем только одноразовые расходные материалы, которые вскрываются исключительно при вас.</p>
-        </div>
-
-        <div class="glass-panel standard-card fade-in-up delay-2">
-          <div class="standard-icon-box">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-          </div>
-          <h3>Премиум-пигменты</h3>
-          <p>Работаем только с премиальными сертифицированными пигментами (США, Италия, Россия). Татуировка сохраняет глубокий, насыщенный цвет годами.</p>
-        </div>
-
-        <div class="glass-panel standard-card fade-in-up delay-3">
-          <div class="standard-icon-box">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          </div>
-          <h3>Атмосфера комфорта</h3>
-          <p>Просторная студия в центре Новосибирска, анатомические кушетки, климат-контроль, качественный саундтрек и кофе.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- ========== MASTERS ========== -->
-  <section id="masters" class="masters-section">
-    <div class="container">
-      <div class="section-tag fade-in-up">КОМАНДА МАСТЕРОВ</div>
-      <h2 class="section-title fade-in-up">Мастера с&nbsp;<span class="title-accent">авторским стилем</span></h2>
-      <p class="section-desc fade-in-up">
-        Каждый мастер 1RS имеет художественное образование, собственный узнаваемый почерк и многолетний опыт в профильных стилях.
-      </p>
-
-      <div class="masters-grid">
-        <!-- Master 1: Егор Лин -->
-        <!-- Master 1: Егор Лин -->
-        <div class="glass-panel master-card fade-in-up" id="master-egor">
-          <div class="master-photo-box slider-wrapper">
-             <button class="slider-arrow prev" aria-label="Назад">‹</button>
-             <div class="slider-container">
-               <img src="assets/images/masters/master-1.jpg" alt="Егор Лин" loading="lazy">
-               <img src="assets/images/masters/master1/work1.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master1/work2.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master1/work3.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master1/work4.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master1/work5.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master1/work6.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master1/work7.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master1/work8.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master1/work9.jpg" alt="Работа" loading="lazy">
-             </div>
-             <button class="slider-arrow next" aria-label="Вперед">›</button>
-             <span class="master-exp-badge">ОСНОВАТЕЛЬ 1RS</span>
-             <div class="master-overlay">
-               <h3 class="master-name">Егор Лин</h3>
-               <p class="master-styles">Скетч-тату, наставничество, обучение</p>
-             </div>
-          </div>
-        </div>
-
-        <!-- Master 2: Катя Лин -->
-        <div class="glass-panel master-card fade-in-up" id="master-katya">
-          <div class="master-photo-box slider-wrapper">
-             <button class="slider-arrow prev" aria-label="Назад">‹</button>
-             <div class="slider-container">
-               <img src="assets/images/masters/master-2.jpg" alt="Катя Лин" loading="lazy">
-               <img src="assets/images/masters/master2/work1.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master2/work2.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master2/work3.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master2/work4.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master2/work5.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master2/work6.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master2/work7.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master2/work8.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master2/work9.jpg" alt="Работа" loading="lazy">
-             </div>
-             <button class="slider-arrow next" aria-label="Вперед">›</button>
-             <span class="master-exp-badge">ТАТУ-МАСТЕР | АДМИН</span>
-             <div class="master-overlay">
-               <h3 class="master-name">Катя Лин</h3>
-               <p class="master-styles">Минимализм, надписи, тонкие линии</p>
-             </div>
-          </div>
-        </div>
-
-        <!-- Master 3: Илья Тишкин -->
-        <div class="glass-panel master-card fade-in-up" id="master-ilya">
-          <div class="master-photo-box slider-wrapper">
-             <button class="slider-arrow prev" aria-label="Назад">‹</button>
-             <div class="slider-container">
-               <img src="assets/images/masters/master-3.jpg" alt="Илья Тишкин" loading="lazy">
-               <img src="assets/images/masters/master3/work1.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master3/work2.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master3/work3.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master3/work4.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master3/work5.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master3/work6.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master3/work7.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master3/work8.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master3/work9.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master3/work10.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master3/work11.jpg" alt="Работа" loading="lazy">
-             </div>
-             <button class="slider-arrow next" aria-label="Вперед">›</button>
-             <span class="master-exp-badge">ТАТУ-МАСТЕР</span>
-             <div class="master-overlay">
-               <h3 class="master-name">Илья Тишкин</h3>
-               <p class="master-styles">Дарк-арт, хоррор, блэкворк</p>
-             </div>
-          </div>
-        </div>
-
-        <!-- Master 4: Карина Шикито -->
-        <div class="glass-panel master-card fade-in-up" id="master-karina-s">
-          <div class="master-photo-box slider-wrapper">
-             <button class="slider-arrow prev" aria-label="Назад">‹</button>
-             <div class="slider-container">
-               <img src="assets/images/masters/master-4.jpg" alt="Карина Шикито" loading="lazy">
-               <img src="assets/images/masters/master4/work1.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master4/work2.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master4/work3.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master4/work4.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master4/work5.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master4/work6.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master4/work7.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master4/work8.jpg" alt="Работа" loading="lazy">
-             </div>
-             <button class="slider-arrow next" aria-label="Вперед">›</button>
-             <span class="master-exp-badge">ТАТУ-МАСТЕР</span>
-             <div class="master-overlay">
-               <h3 class="master-name">Карина Шикито</h3>
-               <p class="master-styles">Японский стиль, традиционный, каверы, масштабные работы</p>
-             </div>
-          </div>
-        </div>
-
-        <!-- Master 5: Карина Каллаур -->
-        <div class="glass-panel master-card fade-in-up" id="master-karina-k">
-          <div class="master-photo-box slider-wrapper">
-             <button class="slider-arrow prev" aria-label="Назад">‹</button>
-             <div class="slider-container">
-               <img src="assets/images/masters/master-5.jpg" alt="Карина Каллаур" loading="lazy">
-               <img src="assets/images/masters/master5/work1.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master5/work2.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master5/work3.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master5/work4.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master5/work5.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master5/work6.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master5/work7.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master5/work8.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master5/work9.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master5/work10.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master5/work11.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master5/work12.jpg" alt="Работа" loading="lazy">
-               <img src="assets/images/masters/master5/work13.jpg" alt="Работа" loading="lazy">
-             </div>
-             <button class="slider-arrow next" aria-label="Вперед">›</button>
-             <span class="master-exp-badge">ТАТУ-МАСТЕР</span>
-             <div class="master-overlay">
-               <h3 class="master-name">Карина Каллаур</h3>
-               <p class="master-styles">Масштабные работы, цветные, ЧБ, каверы, неотрад, акварель</p>
-             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- ========== PORTFOLIO ========== -->
+  <!-- ========== PORTFOLIO (RANDOM GRID FROM works/) ========== -->
   <section id="portfolio" class="portfolio-section">
     <div class="container">
       <div class="section-tag fade-in-up">ГАЛЕРЕЯ РАБОТ</div>
-      <h2 class="section-title fade-in-up">Реализованные <span class="title-accent">проекты</span></h2>
-      <p class="section-desc fade-in-up">Каждая работа — персональный шедевр, созданный с ювелирной точностью.</p>
+      <h2 class="section-title fade-in-up">Работы <span class="title-accent">студии</span></h2>
+      <p class="section-desc fade-in-up">Авторские проекты мастеров 1RS.</p>
 
-      <div class="portfolio-filters fade-in-up">
-        <button class="filter-btn active" data-filter="all">Все работы</button>
-        <button class="filter-btn" data-filter="egor">Егор Лин</button>
-        <button class="filter-btn" data-filter="katya">Катя Лин</button>
-        <button class="filter-btn" data-filter="ilya">Илья Тишкин</button>
-        <button class="filter-btn" data-filter="karina-s">Карина Шикито</button>
-        <button class="filter-btn" data-filter="karina-k">Карина Каллаур</button>
-      </div>
+      <div id="works-grid" class="works-grid" aria-live="polite"></div>
 
-      <div class="portfolio-grid portfolio-grid-fader">
-        <div class="portfolio-item fade-in-up" data-category="egor" style="">
-          <img src="assets/images/masters/master1/work1.jpg" alt="Работа 1RS — Егор Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Егор Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="egor" style="">
-          <img src="assets/images/masters/master1/work2.jpg" alt="Работа 1RS — Егор Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Егор Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="egor" style="">
-          <img src="assets/images/masters/master1/work3.jpg" alt="Работа 1RS — Егор Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Егор Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="egor" style="">
-          <img src="assets/images/masters/master1/work4.jpg" alt="Работа 1RS — Егор Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Егор Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="egor" style="">
-          <img src="assets/images/masters/master1/work5.jpg" alt="Работа 1RS — Егор Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Егор Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="egor" style="">
-          <img src="assets/images/masters/master1/work6.jpg" alt="Работа 1RS — Егор Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Егор Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="egor" style="">
-          <img src="assets/images/masters/master1/work7.jpg" alt="Работа 1RS — Егор Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Егор Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="egor" style="">
-          <img src="assets/images/masters/master1/work8.jpg" alt="Работа 1RS — Егор Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Егор Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="egor" >
-          <img src="assets/images/masters/master1/work9.jpg" alt="Работа 1RS — Егор Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Егор Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="katya" >
-          <img src="assets/images/masters/master2/work1.jpg" alt="Работа 1RS — Катя Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Катя Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="katya" >
-          <img src="assets/images/masters/master2/work2.jpg" alt="Работа 1RS — Катя Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Катя Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="katya" >
-          <img src="assets/images/masters/master2/work3.jpg" alt="Работа 1RS — Катя Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Катя Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="katya" >
-          <img src="assets/images/masters/master2/work4.jpg" alt="Работа 1RS — Катя Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Катя Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="katya" >
-          <img src="assets/images/masters/master2/work5.jpg" alt="Работа 1RS — Катя Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Катя Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="katya" >
-          <img src="assets/images/masters/master2/work6.jpg" alt="Работа 1RS — Катя Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Катя Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="katya" >
-          <img src="assets/images/masters/master2/work7.jpg" alt="Работа 1RS — Катя Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Катя Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="katya" >
-          <img src="assets/images/masters/master2/work8.jpg" alt="Работа 1RS — Катя Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Катя Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="katya" >
-          <img src="assets/images/masters/master2/work9.jpg" alt="Работа 1RS — Катя Лин" loading="lazy">
-          <div class="portfolio-hover"><span>Катя Лин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="ilya" >
-          <img src="assets/images/masters/master3/work1.jpg" alt="Работа 1RS — Илья Тишкин" loading="lazy">
-          <div class="portfolio-hover"><span>Илья Тишкин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="ilya" >
-          <img src="assets/images/masters/master3/work10.jpg" alt="Работа 1RS — Илья Тишкин" loading="lazy">
-          <div class="portfolio-hover"><span>Илья Тишкин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="ilya" >
-          <img src="assets/images/masters/master3/work11.jpg" alt="Работа 1RS — Илья Тишкин" loading="lazy">
-          <div class="portfolio-hover"><span>Илья Тишкин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="ilya" >
-          <img src="assets/images/masters/master3/work2.jpg" alt="Работа 1RS — Илья Тишкин" loading="lazy">
-          <div class="portfolio-hover"><span>Илья Тишкин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="ilya" >
-          <img src="assets/images/masters/master3/work3.jpg" alt="Работа 1RS — Илья Тишкин" loading="lazy">
-          <div class="portfolio-hover"><span>Илья Тишкин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="ilya" >
-          <img src="assets/images/masters/master3/work4.jpg" alt="Работа 1RS — Илья Тишкин" loading="lazy">
-          <div class="portfolio-hover"><span>Илья Тишкин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="ilya" >
-          <img src="assets/images/masters/master3/work5.jpg" alt="Работа 1RS — Илья Тишкин" loading="lazy">
-          <div class="portfolio-hover"><span>Илья Тишкин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="ilya" >
-          <img src="assets/images/masters/master3/work6.jpg" alt="Работа 1RS — Илья Тишкин" loading="lazy">
-          <div class="portfolio-hover"><span>Илья Тишкин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="ilya" >
-          <img src="assets/images/masters/master3/work7.jpg" alt="Работа 1RS — Илья Тишкин" loading="lazy">
-          <div class="portfolio-hover"><span>Илья Тишкин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="ilya" >
-          <img src="assets/images/masters/master3/work8.jpg" alt="Работа 1RS — Илья Тишкин" loading="lazy">
-          <div class="portfolio-hover"><span>Илья Тишкин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="ilya" >
-          <img src="assets/images/masters/master3/work9.jpg" alt="Работа 1RS — Илья Тишкин" loading="lazy">
-          <div class="portfolio-hover"><span>Илья Тишкин</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-s" >
-          <img src="assets/images/masters/master4/work1.jpg" alt="Работа 1RS — Карина Шикито" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Шикито</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-s" >
-          <img src="assets/images/masters/master4/work2.jpg" alt="Работа 1RS — Карина Шикито" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Шикито</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-s" >
-          <img src="assets/images/masters/master4/work3.jpg" alt="Работа 1RS — Карина Шикито" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Шикито</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-s" >
-          <img src="assets/images/masters/master4/work4.jpg" alt="Работа 1RS — Карина Шикито" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Шикито</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-s" >
-          <img src="assets/images/masters/master4/work5.jpg" alt="Работа 1RS — Карина Шикито" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Шикито</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-s" >
-          <img src="assets/images/masters/master4/work6.jpg" alt="Работа 1RS — Карина Шикито" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Шикито</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-s" >
-          <img src="assets/images/masters/master4/work7.jpg" alt="Работа 1RS — Карина Шикито" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Шикито</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-s" >
-          <img src="assets/images/masters/master4/work8.jpg" alt="Работа 1RS — Карина Шикито" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Шикито</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-k" >
-          <img src="assets/images/masters/master5/work1.jpg" alt="Работа 1RS — Карина Каллаур" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Каллаур</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-k" >
-          <img src="assets/images/masters/master5/work10.jpg" alt="Работа 1RS — Карина Каллаур" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Каллаур</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-k" >
-          <img src="assets/images/masters/master5/work11.jpg" alt="Работа 1RS — Карина Каллаур" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Каллаур</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-k" >
-          <img src="assets/images/masters/master5/work12.jpg" alt="Работа 1RS — Карина Каллаур" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Каллаур</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-k" >
-          <img src="assets/images/masters/master5/work13.jpg" alt="Работа 1RS — Карина Каллаур" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Каллаур</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-k" >
-          <img src="assets/images/masters/master5/work2.jpg" alt="Работа 1RS — Карина Каллаур" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Каллаур</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-k" >
-          <img src="assets/images/masters/master5/work3.jpg" alt="Работа 1RS — Карина Каллаур" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Каллаур</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-k" >
-          <img src="assets/images/masters/master5/work4.jpg" alt="Работа 1RS — Карина Каллаур" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Каллаур</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-k" >
-          <img src="assets/images/masters/master5/work5.jpg" alt="Работа 1RS — Карина Каллаур" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Каллаур</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-k" >
-          <img src="assets/images/masters/master5/work6.jpg" alt="Работа 1RS — Карина Каллаур" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Каллаур</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-k" >
-          <img src="assets/images/masters/master5/work7.jpg" alt="Работа 1RS — Карина Каллаур" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Каллаур</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-k" >
-          <img src="assets/images/masters/master5/work8.jpg" alt="Работа 1RS — Карина Каллаур" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Каллаур</span></div>
-        </div>
-        <div class="portfolio-item fade-in-up" data-category="karina-k" >
-          <img src="assets/images/masters/master5/work9.jpg" alt="Работа 1RS — Карина Каллаур" loading="lazy">
-          <div class="portfolio-hover"><span>Карина Каллаур</span></div>
-        </div>
-      </div>
-      <div class="portfolio-more-wrapper" style="text-align: center; margin-top: 20px;">
-        <button id="load-more-portfolio" class="btn btn-glass" style="padding: 10px;">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+      <div class="portfolio-more-wrapper" id="works-more-wrap">
+        <button id="load-more-portfolio" type="button" class="btn btn-glass">
+          <span>Показать ещё работы</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
       </div>
     </div>
@@ -629,8 +261,7 @@
                 <input type="file" id="tryon-sketch-file" accept="image/*" multiple hidden>
               </label>
             </div>
-            <div class="preset-chips-row">
-            </div>
+            <div class="preset-chips-row"></div>
           </div>
         </div>
 
@@ -642,7 +273,7 @@
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
               </div>
               <h3>Здесь появится примерка</h3>
-              <p>Нажмите «Сфотать тело» или «Загрузить фото», чтобы начать</p>
+              <p>Нажмите «Сделать фото» или «Загрузить фото», чтобы начать</p>
             </div>
             <div id="tryon-sketches-container"></div>
           </div>
@@ -668,267 +299,43 @@
     </div>
   </section>
 
-  <div class="section-divider"></div>
-
-  <!-- ========== REVIEWS ========== -->
-  <section id="reviews" class="reviews-section">
-    <div class="container">
-      <div class="section-tag fade-in-up">РЕПУТАЦИЯ И ДОВЕРИЕ</div>
-      <h2 class="section-title fade-in-up">Честные отзывы <span class="title-accent">о 1RS</span></h2>
-      <p class="section-desc fade-in-up">
-        Реальные оценки наших гостей на независимых геосервисах. Более 180 подтвержденных визитов.
-      </p>
-
-      <div class="glass-panel rating-hub-card fade-in-up">
-        <div class="rating-hub-score">
-          <span class="rating-big-num">4.9</span>
-          <div class="rating-stars-row">★★★★★</div>
-          <span class="rating-count-label">Средний рейтинг на картах</span>
-        </div>
-        <div class="rating-hub-actions">
-          <a href="https://2gis.ru/novosibirsk/search/1RS%20тату" target="_blank" rel="noopener noreferrer" class="btn btn-glass rating-link-btn">
-            <span class="hub-btn-icon">2GIS</span>
-            <span>Смотреть отзывы в 2GIS</span>
-          </a>
-          <a href="https://yandex.ru/maps/?text=1RS%20тату%20Новосибирск" target="_blank" rel="noopener noreferrer" class="btn btn-glass rating-link-btn">
-            <span class="hub-btn-icon" style="color:#fc3f1d;">Яндекс</span>
-            <span>Смотреть на Яндекс Картах</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="reviews-grid">
-        <div class="glass-panel review-card fade-in-up">
-          <div class="review-header">
-            <div class="review-avatar">ДМ</div>
-            <div class="review-author-meta">
-              <h4 class="review-author-name">Дмитрий М.</h4>
-              <span class="review-source">Отзыв из 2GIS • Мастер Егор</span>
-            </div>
-            <div class="review-stars">★★★★★</div>
-          </div>
-          <p class="review-text">
-            «Делал масштабный рукав у Егора. Профессионализм чувствуется с первой минуты — эскиз подогнали идеально по руке, стерильность на уровне операционной. Зажило без малейших проблем!»
-          </p>
-        </div>
-
-        <div class="glass-panel review-card fade-in-up delay-1">
-          <div class="review-header">
-            <div class="review-avatar">АН</div>
-            <div class="review-author-meta">
-              <h4 class="review-author-name">Анна Н.</h4>
-              <span class="review-source">Отзыв из Яндекс Карт • Мастер Катя</span>
-            </div>
-            <div class="review-stars">★★★★★</div>
-          </div>
-          <p class="review-text">
-            «Катя — волшебница! Тончайшие аккуратные линии, легкая рука, очень комфортная обстановка в студии. Спасибо огромное за заботу!»
-          </p>
-        </div>
-
-        <div class="glass-panel review-card fade-in-up delay-2">
-          <div class="review-header">
-            <div class="review-avatar">МК</div>
-            <div class="review-author-meta">
-              <h4 class="review-author-name">Максим К.</h4>
-              <span class="review-source">Отзыв из 2GIS • Мастер Илья</span>
-            </div>
-            <div class="review-stars">★★★★★</div>
-          </div>
-          <p class="review-text">
-            «Илья перекрыл старую неудачную татуировку так, что теперь это настоящий шедевр. 1RS — лучшая студия в Новосибирске!»
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- ========== FAQ ========== -->
-  <section id="faq" class="faq-section">
-    <div class="container">
-      <div class="section-tag fade-in-up">ОТВЕТЫ НА ВОПРОСЫ</div>
-      <h2 class="section-title fade-in-up">Часто задаваемые <span class="title-accent">вопросы</span></h2>
-      <p class="section-desc fade-in-up">Всё, что важно знать перед вашим визитом в 1RS Tattoo Studio.</p>
-
-      <div class="faq-wrap">
-        <div class="faq-item fade-in-up">
-          <div class="faq-header">
-            <h3 class="faq-question">Больно ли делать татуировку?</h3>
-            <svg class="faq-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-          <div class="faq-body">
-            <p>Уровень ощущений зависит от болевого порога и места нанесения. Наши мастера работают современными роторными машинками с плавной подачей иглы, что минимизирует травматизацию кожи.</p>
-          </div>
-        </div>
-
-        <div class="faq-item fade-in-up">
-          <div class="faq-header">
-            <h3 class="faq-question">Как подготовиться к сеансу?</h3>
-            <svg class="faq-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-          <div class="faq-body">
-            <p>Хорошо выспитесь и плотно поешьте за 1-2 часа до сеанса. За 24 часа исключите алкоголь. Наденьте удобную свободную одежду.</p>
-          </div>
-        </div>
-
-        <div class="faq-item fade-in-up">
-          <div class="faq-header">
-            <h3 class="faq-question">Сколько заживает татуировка?</h3>
-            <svg class="faq-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-          <div class="faq-body">
-            <p>Первичное заживление под пленкой Suprasorb F — 5 дней. Полное восстановление эпидермиса — 3-4 недели. Мастер выдает памятку и всегда на связи в Telegram.</p>
-          </div>
-        </div>
-
-        <div class="faq-item fade-in-up">
-          <div class="faq-header">
-            <h3 class="faq-question">Как рассчитывается стоимость?</h3>
-            <svg class="faq-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-          <div class="faq-body">
-            <p>Стоимость зависит от детализации, размера и времени работы. Отправьте эскиз в наш Telegram — мастер бесплатно оценит и назовет точную стоимость.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- ========== CONTACTS ========== -->
-  <section id="contact" class="contact-section">
-    <div class="container">
-      <div class="section-tag fade-in-up">ВИЗИТНАЯ КАРТОЧКА СТУДИИ</div>
-      <h2 class="section-title fade-in-up">Свяжитесь с нами <span class="title-accent">напрямую</span></h2>
-      <p class="section-desc fade-in-up">
-        Никаких сложных форм. Напишите в любимый мессенджер — отвечаем в течение 5–10 минут.
-      </p>
-
-      <div class="contact-board-grid">
-        <a href="https://t.me/tattoo1rs" target="_blank" rel="noopener noreferrer" class="glass-panel direct-channel-card fade-in-up">
-          <div class="channel-icon-circle">
-            <img src="Telegram logo.png" alt="Telegram" style="width: 28px; height: 28px; object-fit: contain;">
-          </div>
-          <div class="channel-info">
-            <span class="channel-tag">БЫСТРЫЙ ОТВЕТ (5 МИН)</span>
-            <h3 class="channel-title">Telegram: @tattoo1rs</h3>
-            <p class="channel-desc">Бесплатная консультация, расчет стоимости по фото</p>
-          </div>
-          <span class="channel-arrow">→</span>
-        </a>
-
-        <a href="https://vk.com/1rstattoo" target="_blank" rel="noopener noreferrer" class="glass-panel direct-channel-card fade-in-up delay-1">
-          <div class="channel-icon-circle">
-            <img src="vk logo.png" alt="VK" style="width: 28px; height: 28px; object-fit: contain;">
-          </div>
-          <div class="channel-info">
-            <span class="channel-tag">ОФИЦИАЛЬНОЕ СООБЩЕСТВО</span>
-            <h3 class="channel-title">ВКонтакте: vk.com/1rstattoo</h3>
-            <p class="channel-desc">Более 2000 фото готовых работ и отзывы гостей</p>
-          </div>
-          <span class="channel-arrow">→</span>
-        </a>
-
-        <a href="https://instagram.com/1rstattoo" target="_blank" rel="noopener noreferrer" class="glass-panel direct-channel-card fade-in-up delay-2">
-          <div class="channel-icon-circle">
-            <img src="instagram logo.png" alt="Instagram" style="width: 28px; height: 28px; object-fit: contain;">
-          </div>
-          <div class="channel-info">
-            <span class="channel-tag">СОЦИАЛЬНАЯ СЕТЬ</span>
-            <h3 class="channel-title">Instagram: @1rstattoo</h3>
-            <p class="channel-desc">Наш лайфстайл и актуальные проекты</p>
-          </div>
-          <span class="channel-arrow">→</span>
-        </a>
-
-        <a href="https://2gis.ru/novosibirsk/search/1RS%20тату" target="_blank" rel="noopener noreferrer" class="glass-panel direct-channel-card fade-in-up delay-3">
-          <div class="channel-icon-circle">
-            <img src="2Gis logo.png" alt="2GIS" style="width: 28px; height: 28px; object-fit: contain;">
-          </div>
-          <div class="channel-info">
-            <span class="channel-tag">КАРТА & МАРШРУТ</span>
-            <h3 class="channel-title">2GIS Новосибирск</h3>
-            <p class="channel-desc">Построить маршрут, фото входа и рейтинг</p>
-          </div>
-          <span class="channel-arrow">→</span>
-        </a>
-
-        <a href="https://yandex.ru/maps/?text=1RS%20тату%20Новосибирск" target="_blank" rel="noopener noreferrer" class="glass-panel direct-channel-card fade-in-up delay-4">
-          <div class="channel-icon-circle">
-            <img src="Yandex-Maps logo.png" alt="Yandex" style="width: 28px; height: 28px; object-fit: contain;">
-          </div>
-          <div class="channel-info">
-            <span class="channel-tag">ГЕОЛОКАЦИЯ</span>
-            <h3 class="channel-title">Яндекс Карты</h3>
-            <p class="channel-desc">Схема проезда, время работы и отзывы</p>
-          </div>
-          <span class="channel-arrow">→</span>
-        </a>
-
-        <div class="glass-panel direct-channel-card card-address fade-in-up delay-4">
-          <div class="channel-icon-circle">
-            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <div class="channel-info">
-            <span class="channel-tag">АДРЕС СТУДИИ В НОВОСИБИРСКЕ</span>
-            <h3 class="channel-title">Новосибирск, ул. Ольги Жилиной 73/1</h3>
-            <p class="channel-desc">ТЦ «Москва», 4 этаж • Ежедневно с 11:00 до 21:00 (по записи)</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ========== FOOTER ========== -->
   <footer class="site-footer">
     <div class="container footer-container">
-      <div class="footer-brand-wrap">
-        <a href="#top" class="brand-logo" title="Наверх">
-          <img src="assets/images/logo-transparent.png" alt="1RS TATTOO STUDIO" onerror="this.src='logo.jpg'">
-          <div class="brand-title">
-            <span class="brand-name">TATTOO</span>
-            <span class="brand-sub">
-              <span>S</span><span>T</span><span>U</span><span>D</span><span>I</span><span>O</span>
-            </span>
-          </div>
-        </a>
-        <p class="footer-copy">© 2026 1RS Tattoo Studio Novosibirsk. Авторские татуировки высшего качества.</p>
-      </div>
+      <a href="#top" class="brand-logo footer-brand-logo" title="Наверх">
+        <img src="assets/images/logo-transparent.png" alt="1RS TATTOO STUDIO" onerror="this.src='logo.jpg'">
+        <div class="brand-title">
+          <span class="brand-name">TATTOO</span>
+          <span class="brand-sub">
+            <span>S</span><span>T</span><span>U</span><span>D</span><span>I</span><span>O</span>
+          </span>
+        </div>
+      </a>
+
       <div class="footer-links-wrap">
-        <a href="#about" class="footer-link">О студии</a>
-        <a href="#masters" class="footer-link">Мастера</a>
+        <a href="#top" class="footer-link">Ссылки</a>
         <a href="#portfolio" class="footer-link">Работы</a>
         <a href="#tryon" class="footer-link">Примерка</a>
-        <a href="#reviews" class="footer-link">Отзывы</a>
-        <a href="#contact" class="footer-link">Контакты</a>
       </div>
+
+      <p class="footer-copy">© 2026 1RS Tattoo Studio • Новосибирск</p>
     </div>
   </footer>
 
   <!-- Lightbox Modal -->
   <div id="lightbox" class="lightbox-modal" aria-hidden="true">
     <div class="lightbox-backdrop"></div>
-    <div class="lightbox-content">
-      <img id="lightbox-img" src="" alt="1RS Tattoo Portfolio Zoom">
-      <button class="lightbox-close" aria-label="Закрыть">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Предыдущая работа">‹</button>
+    <div class="lightbox-content" id="lightbox-content">
+      <img id="lightbox-img" src="" alt="Работа 1RS Tattoo Studio" draggable="false">
+      <button type="button" class="lightbox-close" aria-label="Закрыть">✕</button>
     </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Следующая работа">›</button>
   </div>
 
   <!-- Scripts -->
+  <script src="works/list.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/tryon.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-

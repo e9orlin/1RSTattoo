@@ -5,37 +5,32 @@
   "use strict";
 
   // 1. SCROLL REVEAL ANIMATIONS
-  const observerCallback = (entries, observer) => {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
         observer.unobserve(entry.target);
       }
     });
-  };
+  }, { rootMargin: "0px 0px -40px 0px", threshold: 0.06 });
 
-  const revealObserver = new IntersectionObserver(observerCallback, {
-    rootMargin: "0px 0px -60px 0px",
-    threshold: 0.08
-  });
-
-  document.querySelectorAll(".fade-in-up").forEach(el => {
-    revealObserver.observe(el);
-  });
-
+  document.querySelectorAll(".fade-in-up").forEach(el => revealObserver.observe(el));
   setTimeout(() => {
     document.querySelectorAll(".fade-in-up").forEach(el => el.classList.add("visible"));
-  }, 2500);
+  }, 1800);
 
-  // 2. STICKY HEADER & ACTIVE NAV SCROLLSPY
-  const header = document.querySelector(".site-header");
+  // 2. COMPACT STICKY HEADER & SCROLLSPY
+  const stickyHeader = document.getElementById("sticky-header");
+  const hubScreen = document.querySelector(".hub-screen");
   const navLinks = document.querySelectorAll(".nav-menu .nav-link");
   const sections = document.querySelectorAll("section[id]");
 
-  function handleHeaderScroll() {
+  function handleScroll() {
     const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-    if (header) {
-      header.classList.toggle("scrolled", scrollY > 30);
+    const threshold = hubScreen ? Math.max(260, hubScreen.offsetHeight * 0.65) : 320;
+
+    if (stickyHeader) {
+      stickyHeader.classList.toggle("is-visible", scrollY > threshold);
     }
 
     let activeId = "";
@@ -47,119 +42,93 @@
     });
 
     navLinks.forEach(link => {
-      link.classList.toggle("active", activeId && link.getAttribute("href") === "#" + activeId);
+      const href = link.getAttribute("href");
+      const isMatch = (activeId === "links" && href === "#top") || (activeId && href === "#" + activeId);
+      link.classList.toggle("active", Boolean(isMatch));
     });
   }
 
-  window.addEventListener("scroll", handleHeaderScroll, { passive: true });
-  handleHeaderScroll();
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  handleScroll();
 
-  // 3. MOBILE DRAWER
-  const mobileToggle = document.querySelector(".mobile-toggle");
-  const mobileDrawer = document.getElementById("mobile-drawer");
-  const drawerLinks = document.querySelectorAll(".mobile-nav-link");
+  // 3. COPY ADDRESS BUTTON
+  const copyBtn = document.getElementById("copy-address-btn");
+  const copyHint = document.getElementById("copy-address-hint");
+  if (copyBtn && copyHint) {
+    let copyTimer = null;
 
-  function toggleDrawer(open) {
-    if (!mobileDrawer || !mobileToggle) return;
-    const shouldOpen = open !== undefined ? open : !mobileDrawer.classList.contains("open");
-    mobileDrawer.classList.toggle("open", shouldOpen);
-    mobileToggle.classList.toggle("active", shouldOpen);
-    document.body.style.overflow = shouldOpen ? "hidden" : "";
-  }
-
-  if (mobileToggle) mobileToggle.addEventListener("click", () => toggleDrawer());
-  drawerLinks.forEach(link => link.addEventListener("click", () => toggleDrawer(false)));
-
-  // 4. STATS COUNTER ANIMATION
-  const statNumbers = document.querySelectorAll(".stat-number[data-target]");
-  let statsCounted = false;
-
-  function countUp(el) {
-    const target = parseFloat(el.getAttribute("data-target"));
-    if (isNaN(target)) return;
-
-    const duration = 1800;
-    const startTime = performance.now();
-
-    function update(currentTime) {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      const currentVal = target * ease;
-
-      if (target >= 1000) {
-        el.textContent = (currentVal / 1000).toFixed(1) + "k";
-      } else if (target === 100) {
-        el.textContent = Math.round(currentVal) + "%";
-      } else if (target === 49) {
-        el.textContent = (currentVal / 10).toFixed(1) + "★";
-      } else {
-        el.textContent = Math.round(currentVal) + "+";
-      }
-
-      if (progress < 1) requestAnimationFrame(update);
+    function showCopied() {
+      copyHint.textContent = "Скопировано";
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyHint.textContent = "Копировать";
+      }, 2000);
     }
 
-    requestAnimationFrame(update);
-  }
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      showCopied();
+    }
 
-  if (statNumbers.length > 0) {
-    const statsObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && !statsCounted) {
-            statsCounted = true;
-            statNumbers.forEach(el => countUp(el));
-            obs.disconnect();
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-
-    const statsContainer = document.querySelector(".hero-stats-row");
-    if (statsContainer) statsObserver.observe(statsContainer);
-  }
-
-  // 5. PORTFOLIO FILTERING
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const portfolioItems = document.querySelectorAll(".portfolio-item");
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      const filter = btn.getAttribute("data-filter");
-      portfolioItems.forEach(item => {
-        const cat = item.getAttribute("data-category");
-        const show = filter === "all" || cat === filter;
-
-        if (show) {
-          item.style.display = "";
-          requestAnimationFrame(() => {
-            item.style.opacity = "1";
-            item.style.transform = "scale(1)";
-          });
-        } else {
-          item.style.opacity = "0";
-          item.style.transform = "scale(0.95)";
-          setTimeout(() => { item.style.display = "none"; }, 300);
-        }
-      });
+    copyBtn.addEventListener("click", () => {
+      const address = copyBtn.getAttribute("data-address") || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(address).then(showCopied).catch(() => fallbackCopy(address));
+      } else {
+        fallbackCopy(address);
+      }
     });
-  });
+  }
 
-  // 6. LIGHTBOX MODAL
+  // 4. RANDOMIZED WORKS GRID FROM works/list.js + SWIPEABLE LIGHTBOX
+  const worksGrid = document.getElementById("works-grid");
+  const loadMoreBtn = document.getElementById("load-more-portfolio");
+  const loadMoreWrap = document.getElementById("works-more-wrap");
   const lightbox = document.getElementById("lightbox");
+  const lightboxContent = document.getElementById("lightbox-content");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxClose = document.querySelector(".lightbox-close");
   const lightboxBackdrop = document.querySelector(".lightbox-backdrop");
+  const lightboxPrev = document.getElementById("lightbox-prev");
+  const lightboxNext = document.getElementById("lightbox-next");
 
-  function openLightbox(src, alt) {
-    if (!lightbox || !lightboxImg) return;
-    lightboxImg.src = src;
-    lightboxImg.alt = alt || "1RS Tattoo";
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  const rawList = Array.isArray(window.WORKS_LIST) ? window.WORKS_LIST : [];
+  const shuffledWorks = shuffleArray(rawList).map(name => "works/" + encodeURIComponent(name));
+  const BATCH_SIZE = 12;
+  let renderedCount = 0;
+  let currentLightboxIndex = 0;
+
+  function resetLightboxTransform() {
+    if (!lightboxContent) return;
+    lightboxContent.classList.remove("is-dragging");
+    lightboxContent.style.transform = "";
+    lightboxContent.style.opacity = "";
+  }
+
+  function openLightboxAt(index) {
+    if (!lightbox || !lightboxImg || shuffledWorks.length === 0) return;
+    currentLightboxIndex = (index + shuffledWorks.length) % shuffledWorks.length;
+    resetLightboxTransform();
+    lightboxImg.src = shuffledWorks[currentLightboxIndex];
+    lightboxImg.alt = "Работа 1RS Tattoo Studio";
     lightbox.classList.add("active");
     lightbox.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -170,37 +139,119 @@
     lightbox.classList.remove("active");
     lightbox.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    resetLightboxTransform();
   }
 
-  portfolioItems.forEach(item => {
-    item.addEventListener("click", () => {
-      const img = item.querySelector("img");
-      if (img) openLightbox(img.src, img.alt);
-    });
-  });
+  function renderNextBatch() {
+    if (!worksGrid) return;
+    const end = Math.min(renderedCount + BATCH_SIZE, shuffledWorks.length);
+    const frag = document.createDocumentFragment();
+
+    for (let i = renderedCount; i < end; i++) {
+      const src = shuffledWorks[i];
+      const idx = i;
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "work-card";
+      card.setAttribute("aria-label", "Открыть работу");
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = "Работа 1RS Tattoo Studio";
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      const zoom = document.createElement("span");
+      zoom.className = "work-card-zoom";
+      zoom.setAttribute("aria-hidden", "true");
+      zoom.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>';
+
+      card.appendChild(img);
+      card.appendChild(zoom);
+      card.addEventListener("click", () => openLightboxAt(idx));
+      frag.appendChild(card);
+    }
+
+    worksGrid.appendChild(frag);
+    renderedCount = end;
+
+    if (loadMoreWrap) {
+      loadMoreWrap.style.display = renderedCount >= shuffledWorks.length ? "none" : "";
+    }
+  }
+
+  if (worksGrid) renderNextBatch();
+  if (loadMoreBtn) loadMoreBtn.addEventListener("click", renderNextBatch);
 
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
   if (lightboxBackdrop) lightboxBackdrop.addEventListener("click", closeLightbox);
-  window.addEventListener("keydown", e => {
-    if (e.key === "Escape" && lightbox && lightbox.classList.contains("active")) {
-      closeLightbox();
-    }
-  });
+  if (lightboxPrev) lightboxPrev.addEventListener("click", () => openLightboxAt(currentLightboxIndex - 1));
+  if (lightboxNext) lightboxNext.addEventListener("click", () => openLightboxAt(currentLightboxIndex + 1));
 
-  // 7. FAQ ACCORDION
-  const faqItems = document.querySelectorAll(".faq-item");
-  faqItems.forEach(item => {
-    const headerBtn = item.querySelector(".faq-header");
-    if (!headerBtn) return;
+  // Mobile Touch Swipes for Lightbox (left/right = prev/next, up/down = close)
+  if (lightbox && lightboxContent) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let swipeAxis = null; // "x" | "y" | null
+    let lastDx = 0;
+    let lastDy = 0;
 
-    headerBtn.addEventListener("click", () => {
-      const isOpen = item.classList.contains("active");
-      faqItems.forEach(other => { if (other !== item) other.classList.remove("active"); });
-      item.classList.toggle("active", !isOpen);
+    lightbox.addEventListener("touchstart", e => {
+      if (!lightbox.classList.contains("active") || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+      swipeAxis = null;
+      lastDx = 0;
+      lastDy = 0;
+      lightboxContent.classList.add("is-dragging");
+    }, { passive: true });
+
+    lightbox.addEventListener("touchmove", e => {
+      if (!lightbox.classList.contains("active") || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+
+      if (!swipeAxis && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+        swipeAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+      }
+
+      if (swipeAxis === "x") {
+        lastDx = dx;
+        lightboxContent.style.transform = "translate3d(" + dx + "px, 0, 0)";
+        lightboxContent.style.opacity = String(Math.max(0.45, 1 - Math.abs(dx) / 420));
+      } else if (swipeAxis === "y") {
+        lastDy = dy;
+        lightboxContent.style.transform = "translate3d(0, " + dy + "px, 0)";
+        lightboxContent.style.opacity = String(Math.max(0.25, 1 - Math.abs(dy) / 300));
+      }
+    }, { passive: true });
+
+    lightbox.addEventListener("touchend", () => {
+      if (!lightbox.classList.contains("active")) return;
+      lightboxContent.classList.remove("is-dragging");
+
+      if (swipeAxis === "x" && Math.abs(lastDx) > 45) {
+        if (lastDx < 0) openLightboxAt(currentLightboxIndex + 1);
+        else openLightboxAt(currentLightboxIndex - 1);
+      } else if (swipeAxis === "y" && Math.abs(lastDy) > 65) {
+        closeLightbox();
+      } else {
+        resetLightboxTransform();
+      }
+      swipeAxis = null;
     });
+  }
+
+  window.addEventListener("keydown", e => {
+    if (!lightbox || !lightbox.classList.contains("active")) return;
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowLeft") openLightboxAt(currentLightboxIndex - 1);
+    else if (e.key === "ArrowRight") openLightboxAt(currentLightboxIndex + 1);
   });
 
-  // 8. SMOOTH SCROLL
+  // 5. SMOOTH SCROLL
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener("click", function (e) {
       const targetId = this.getAttribute("href");
@@ -212,125 +263,9 @@
       const targetElem = document.querySelector(targetId);
       if (targetElem) {
         e.preventDefault();
-        const offsetPos = targetElem.getBoundingClientRect().top + window.pageYOffset - 80;
+        const offsetPos = targetElem.getBoundingClientRect().top + window.pageYOffset - 72;
         window.scrollTo({ top: offsetPos, behavior: "smooth" });
       }
     });
   });
-
-  // 9. INFINITE MASTER SLIDERS
-  document.querySelectorAll(".slider-wrapper").forEach(slider => {
-    const container = slider.querySelector(".slider-container");
-    const prevBtn = slider.querySelector(".slider-arrow.prev");
-    const nextBtn = slider.querySelector(".slider-arrow.next");
-    const dotsContainer = slider.querySelector(".slider-dots-container");
-    const dotsWrapper = slider.querySelector(".dots-wrapper");
-    
-    // Skip dot logic if they don't exist
-    if (!container || !prevBtn || !nextBtn) return;
-
-    let images = Array.from(container.querySelectorAll("img"));
-    if (images.length === 0) return;
-
-    // Клонирование для бесконечности
-    const firstClone = images[0].cloneNode(true);
-    const lastClone = images[images.length - 1].cloneNode(true);
-    container.appendChild(firstClone);
-    container.insertBefore(lastClone, images[0]);
-
-    images = container.querySelectorAll("img");
-    let currentIndex = 1;
-    
-    function updateLayout() {
-      container.scrollTo({ left: currentIndex * container.clientWidth, behavior: "instant" });
-    }
-    updateLayout();
-
-    // Render dots (removed)
-    // Removed dot rendering and updating logic
-    
-    function smoothScroll(element, target, duration) {
-        const start = element.scrollLeft;
-        const change = target - start;
-        const startTime = performance.now();
-
-        function animate(currentTime) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            // Ease out cubic
-            const ease = 1 - Math.pow(1 - progress, 3);
-            element.scrollLeft = start + change * ease;
-            if (progress < 1) requestAnimationFrame(animate);
-        }
-        requestAnimationFrame(animate);
-    }
-
-    function move(dir) {
-      currentIndex += dir;
-      const target = currentIndex * container.clientWidth;
-      smoothScroll(container, target, 350);
-    }
-
-    container.addEventListener('scroll', () => {
-        const scrollLeft = container.scrollLeft;
-        const width = container.clientWidth;
-        
-        // Добавляем небольшой допуск (10px) для корректного срабатывания на краях
-        if (scrollLeft <= 5) {
-            currentIndex = images.length - 2;
-            container.scrollLeft = currentIndex * width;
-        } else if (scrollLeft >= (container.scrollWidth - width - 5)) {
-            currentIndex = 1;
-            container.scrollLeft = currentIndex * width;
-        } else {
-            currentIndex = Math.round(scrollLeft / width);
-        }
-    }, {passive: true});
-
-    prevBtn.addEventListener("click", (e) => { e.preventDefault(); move(-1); });
-    nextBtn.addEventListener("click", (e) => { e.preventDefault(); move(1); });
-    
-    images.forEach(img => {
-      img.addEventListener("click", () => openLightbox(img.src, img.alt));
-    });
-  });
-
-  // 10. PORTFOLIO ITEM TRANSITION STYLES
-  portfolioItems.forEach(item => {
-    item.style.transition = "opacity 0.35s ease, transform 0.35s ease";
-  });
-
-  // 11. LOAD MORE PORTFOLIO
-  const loadMoreBtn = document.getElementById("load-more-portfolio");
-  let allPortfolioItems = Array.from(document.querySelectorAll(".portfolio-item"));
-  let visibleCount = 8;
-  
-  // Set initial visibility via JS to ensure control
-  allPortfolioItems.forEach((item, index) => {
-      if (index >= visibleCount) item.style.display = "none";
-      else item.style.display = "block";
-  });
-
-  if (loadMoreBtn) {
-    loadMoreBtn.addEventListener("click", () => {
-        let itemsToShow = 16;
-        let showed = 0;
-        allPortfolioItems.forEach((item) => {
-            if (item.style.display === "none" && showed < itemsToShow) {
-                item.style.display = "block";
-                item.style.opacity = "1";
-                showed++;
-            }
-        });
-        
-        // Check if any items remain hidden
-        const remaining = allPortfolioItems.filter(item => item.style.display === "none");
-        if (remaining.length === 0) {
-            loadMoreBtn.style.display = "none";
-            const fader = document.querySelector(".portfolio-grid-fader");
-            if (fader) fader.classList.remove("portfolio-grid-fader");
-        }
-    });
-  }
-
 })();
