@@ -185,6 +185,40 @@
   var activeSk  = null;
   var sx0 = 0, sy0 = 0;
   var ss  = null;   // snapshot
+  var pinchDist0 = 0, pinchAngle0 = 0, pinchMidX0 = 0, pinchMidY0 = 0;
+
+  function getTouchDist(t0, t1) {
+    return Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+  }
+
+  function getTouchAngle(t0, t1) {
+    return Math.atan2(t1.clientY - t0.clientY, t1.clientX - t0.clientX) * 180 / Math.PI;
+  }
+
+  function startPinch(e, sk) {
+    if (!sk || !e.touches || e.touches.length < 2) return;
+    e.preventDefault();
+    selectSketch(sk);
+    var t0 = e.touches[0], t1 = e.touches[1];
+    pinchDist0  = Math.max(10, getTouchDist(t0, t1));
+    pinchAngle0 = getTouchAngle(t0, t1);
+    pinchMidX0  = (t0.clientX + t1.clientX) / 2;
+    pinchMidY0  = (t0.clientY + t1.clientY) / 2;
+    ss = {
+      x: sk.x, y: sk.y,
+      cx: sk.x + sk.logW / 2,
+      cy: sk.y + sk.logH / 2,
+      logW: sk.logW, logH: sk.logH,
+      scaleX: sk.scaleX, scaleY: sk.scaleY,
+      rotation: sk.rotation
+    };
+    activeSk = sk;
+    active = "pinch";
+
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend",  onTouchEnd);
+    window.addEventListener("touchcancel", onUp);
+  }
 
   function getHandle(el) {
     if (el.classList.contains("handle-rot")) return "rotate";
@@ -208,6 +242,15 @@
   }
 
   function onDown(e) {
+    // Two-finger gesture anywhere on canvas rotates & scales the active sketch
+    if (e.touches && e.touches.length === 2) {
+      var pinchSk = findSketchByEl(e.touches[0].target) || findSketchByEl(e.touches[1].target) || activeSketch || sketches[sketches.length - 1];
+      if (pinchSk) {
+        startPinch(e, pinchSk);
+      }
+      return;
+    }
+
     var target = e.target;
     if (target.classList.contains("tryon-delete-btn")) return;
 
@@ -233,11 +276,12 @@
     window.addEventListener("pointermove", onMove, { passive: false });
     window.addEventListener("pointerup",   onUp);
     window.addEventListener("touchmove",   onTouchMove, { passive: false });
-    window.addEventListener("touchend",    onUp);
+    window.addEventListener("touchend",    onTouchEnd);
+    window.addEventListener("touchcancel", onUp);
   }
 
   function onMove(e) {
-    if (!active || !activeSk) return;
+    if (!active || !activeSk || active === "pinch") return;
     e.preventDefault();
     var sk = activeSk;
     var pt = e.touches ? e.touches[0] : e;
@@ -331,14 +375,48 @@
     applyTransform(sk);
   }
 
-  function onTouchMove(e) { if (active) onMove(e); }
+  function onTouchMove(e) {
+    if (!active || !activeSk) return;
+    if (active === "pinch" && e.touches && e.touches.length === 2) {
+      e.preventDefault();
+      var sk = activeSk;
+      var t0 = e.touches[0], t1 = e.touches[1];
+      var dist  = getTouchDist(t0, t1);
+      var angle = getTouchAngle(t0, t1);
+      var midX  = (t0.clientX + t1.clientX) / 2;
+      var midY  = (t0.clientY + t1.clientY) / 2;
+
+      var factor = Math.max(0.15, Math.min(6, dist / pinchDist0));
+      var newW = Math.max(20, ss.logW * factor);
+      var newH = Math.max(20, ss.logH * factor);
+
+      sk.logW = newW;
+      sk.logH = newH;
+      sk.rotation = Math.round(ss.rotation + (angle - pinchAngle0));
+      sk.x = (ss.cx + (midX - pinchMidX0)) - newW / 2;
+      sk.y = (ss.cy + (midY - pinchMidY0)) - newH / 2;
+
+      applyTransform(sk);
+      return;
+    }
+    if (e.touches && e.touches.length === 1 && active !== "pinch") {
+      onMove(e);
+    }
+  }
+
+  function onTouchEnd(e) {
+    if (!e.touches || e.touches.length === 0 || active === "pinch") {
+      onUp();
+    }
+  }
 
   function onUp() {
     active = null; activeSk = null;
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("pointerup",   onUp);
     window.removeEventListener("touchmove",   onTouchMove);
-    window.removeEventListener("touchend",    onUp);
+    window.removeEventListener("touchend",    onTouchEnd);
+    window.removeEventListener("touchcancel", onUp);
   }
 
   canvasContainer.addEventListener("pointerdown", onDown);
