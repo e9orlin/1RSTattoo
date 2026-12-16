@@ -880,56 +880,6 @@ section {
   padding-top: 6px;
 }
 
-/* ===== STYLISH BACK-TO-TOP BUTTON ===== */
-.back-to-top {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 950;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(145deg, rgba(30, 25, 16, 0.94) 0%, rgba(12, 12, 17, 0.96) 100%);
-  border: 1px solid rgba(198, 160, 82, 0.52);
-  color: var(--accent-gold-bright);
-  text-decoration: none;
-  box-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.8),
-    0 0 0 1px rgba(198, 160, 82, 0.12),
-    inset 0 1px 0 rgba(232, 197, 117, 0.22);
-  opacity: 0;
-  transform: translate3d(0, 14px, 0) scale(0.88);
-  pointer-events: none;
-  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color var(--transition-fast), box-shadow var(--transition-fast);
-}
-.back-to-top.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  pointer-events: auto;
-}
-.back-to-top svg {
-  width: 20px;
-  height: 20px;
-  transition: transform var(--transition-fast);
-}
-.back-to-top:hover {
-  border-color: var(--accent-gold-bright);
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.85),
-    0 0 18px rgba(198, 160, 82, 0.28),
-    inset 0 1px 0 rgba(232, 197, 117, 0.35);
-  color: #fff;
-}
-.back-to-top:hover svg {
-  transform: translateY(-2px);
-}
-.back-to-top:active {
-  transform: translate3d(0, 0, 0) scale(0.94);
-}
-
 /* ===== LIGHTBOX (display:none WHEN CLOSED SO iOS 26 SAFARI DOESN'T SAMPLE IT) ===== */
 .lightbox-modal {
   position: fixed; inset: 0; z-index: 10000;
@@ -998,16 +948,6 @@ section {
   }
   .site-header::before {
     display: none;
-  }
-  .back-to-top {
-    right: 16px;
-    bottom: max(18px, calc(env(safe-area-inset-bottom) + 8px));
-    width: 44px;
-    height: 44px;
-  }
-  .back-to-top svg {
-    width: 19px;
-    height: 19px;
   }
   .container { padding: 0 14px; }
   section { padding: 48px 0; }
