@@ -289,7 +289,21 @@
     else if (e.key === "ArrowRight") openLightboxAt(currentLightboxIndex + 1);
   });
 
-  // 5. SMOOTH SCROLL
+  // 5. SUBTLE RANDOM DIAGONAL ANGLE PER SHEEN PASS (UPDATES DURING DARK PAUSE)
+  const sheenEl = document.querySelector(".bg-lacquer-sheen");
+  if (sheenEl) {
+    let lastDeg = 135;
+    sheenEl.addEventListener("animationiteration", () => {
+      let nextDeg = 122 + Math.random() * 26; // 122deg .. 148deg (always diagonal)
+      if (Math.abs(nextDeg - lastDeg) < 5) {
+        nextDeg = lastDeg > 135 ? 124 + Math.random() * 7 : 139 + Math.random() * 7;
+      }
+      lastDeg = nextDeg;
+      sheenEl.style.setProperty("--sheen-deg", nextDeg.toFixed(1) + "deg");
+    });
+  }
+
+  // 6. SMOOTH SCROLL
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener("click", function (e) {
       const targetId = this.getAttribute("href");
