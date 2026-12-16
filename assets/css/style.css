@@ -762,6 +762,17 @@ section {
   width: 68px; height: 68px; border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-glass-bright);
   display: flex; align-items: center; justify-content: center; color: var(--accent-gold);
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+}
+.empty-icon-circle:hover {
+  transform: scale(1.06);
+  border-color: var(--accent-gold);
+  background: rgba(198, 160, 82, 0.14);
+  box-shadow: 0 0 20px rgba(198, 160, 82, 0.22);
+}
+.empty-icon-circle:active {
+  transform: scale(0.96);
 }
 .tryon-empty-placeholder h3 { font-size: 1.25rem; font-weight: 800; color: #fff; }
 .tryon-empty-placeholder p { font-size: 0.9rem; max-width: 320px; }
