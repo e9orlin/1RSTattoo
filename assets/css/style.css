@@ -89,6 +89,14 @@ a { color: inherit; }
   isolation: isolate;
   mix-blend-mode: screen;
 }
+.bg-lacquer-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to top, #000000 0%, transparent 12%);
+}
 
 .bg-lacquer-img {
   width: 100%;
@@ -286,13 +294,13 @@ section {
 }
 
 .brand-logo {
-  display: inline-flex; align-items: center; gap: 12px;
+  display: inline-flex; align-items: center; gap: 14px;
   text-decoration: none; cursor: pointer; flex-shrink: 0;
   transition: opacity var(--transition-fast);
 }
 .brand-logo:hover { opacity: 0.9; }
 .brand-logo img {
-  height: 40px; width: auto; object-fit: contain;
+  height: clamp(44px, 3.4vw, 56px); width: auto; object-fit: contain;
   filter: drop-shadow(0 2px 8px rgba(0,0,0,0.7));
 }
 
@@ -301,12 +309,12 @@ section {
   line-height: 1; white-space: nowrap; font-size: inherit; font-weight: inherit;
 }
 .brand-name {
-  font-size: 1.2rem; font-weight: 900; letter-spacing: 0.14em;
+  font-size: clamp(1.32rem, 1.55vw, 1.68rem); font-weight: 900; letter-spacing: 0.14em;
   color: #fff; text-transform: uppercase;
 }
 .brand-sub {
-  font-size: 0.67rem; font-weight: 800; text-transform: uppercase;
-  color: var(--accent-gold); margin-top: 3px;
+  font-size: clamp(0.73rem, 0.86vw, 0.94rem); font-weight: 800; text-transform: uppercase;
+  color: var(--accent-gold); margin-top: 4px;
   display: flex; justify-content: space-between;
   width: 100%; padding-right: 0.14em;
 }
@@ -319,7 +327,7 @@ section {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(82px, 10vh, 110px) 24px clamp(32px, 5vh, 56px);
+  padding: clamp(96px, 11vh, 126px) 24px clamp(28px, 4vh, 48px);
 }
 
 .links-shell {
@@ -486,21 +494,21 @@ section {
 .map-card-title { font-size: 0.92rem; font-weight: 800; color: #fff; line-height: 1.2; }
 .map-card-sub { font-size: 0.73rem; color: var(--text-muted); margin-top: 2px; }
 
-.hub-scroll-wrap { display: flex; justify-content: center; padding-top: 4px; }
+.hub-scroll-wrap { display: flex; justify-content: center; padding-top: 2px; }
 .hub-scroll-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 10px 20px; border-radius: var(--radius-full);
-  font-size: 0.84rem; font-weight: 700; color: var(--text-muted);
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 18px; border-radius: var(--radius-full);
+  font-size: 0.82rem; font-weight: 600; color: var(--text-muted);
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-glass-bright);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   text-decoration: none;
   transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
 }
 .hub-scroll-btn:hover {
-  color: #fff; border-color: var(--accent-gold);
-  background: rgba(198, 160, 82, 0.1); transform: translateY(2px);
+  color: #fff; border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08); transform: translateY(2px);
 }
-.hub-scroll-btn svg { color: var(--accent-gold); animation: bounceDown 2s ease-in-out infinite; }
+.hub-scroll-btn svg { color: var(--text-muted); animation: bounceDown 2s ease-in-out infinite; }
 
 /* ===== LOCATION SECTION ===== */
 .location-section {
@@ -836,17 +844,26 @@ section {
 @media (max-width: 768px) {
   .container { padding: 0 14px; }
   section { padding: 52px 0; }
+  .portfolio-section { padding-top: 76px; }
+
+  .bg-lacquer-art::after {
+    background: linear-gradient(to top, #000000 0%, #000000 13%, transparent 28%);
+  }
+
+  .brand-logo { gap: 11px; }
+  .brand-logo img { height: 38px; }
+  .brand-name { font-size: 1.15rem; }
+  .brand-sub { font-size: 0.64rem; margin-top: 3px; }
 
   .hub-screen {
-    min-height: 100vh;
-    min-height: 100lvh;
-    padding: calc(74px + env(safe-area-inset-top)) 14px 24px;
+    min-height: 100svh;
+    padding: calc(68px + env(safe-area-inset-top)) 14px 16px;
     justify-content: flex-start;
   }
   .links-shell {
     max-width: 440px;
-    min-height: calc(100svh - 94px);
-    gap: 14px;
+    flex: 1;
+    gap: clamp(10px, 1.6svh, 16px);
     justify-content: space-between;
   }
   .links-stack {
@@ -854,12 +871,16 @@ section {
     flex-direction: column;
     flex: 1;
     justify-content: space-evenly;
-    gap: 14px;
+    gap: clamp(10px, 1.8svh, 18px);
   }
   .link-card {
-    padding: clamp(16px, 2.5svh, 24px) 16px;
+    padding: clamp(14px, 2.3svh, 22px) 16px;
     gap: 14px;
     border-radius: 18px;
+  }
+  .hub-scroll-btn {
+    padding: 8px 16px;
+    font-size: 0.78rem;
   }
   .link-icon { width: 46px; height: 46px; }
   .link-icon img { width: 24px; height: 24px; }
