@@ -39,7 +39,6 @@ body {
   background-color: var(--bg-dark);
   color: var(--text-main);
   line-height: 1.6;
-  overflow-x: clip;
   position: relative;
   min-height: 100vh;
 }
@@ -51,10 +50,7 @@ a { color: inherit; }
 /* ===== AMBIENT & SPOT-UV BACKGROUND (STICKY TRACK — NO iOS 26 FIXED CLIPPING) ===== */
 .bg-stage-track {
   position: absolute;
-  top: -120px;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: clip;
@@ -62,11 +58,30 @@ a { color: inherit; }
 
 .bg-stage-sticky {
   position: sticky;
-  top: -120px;
+  top: 0;
   width: 100%;
-  height: calc(100vh + 120px);
-  height: calc(100lvh + 120px);
+  height: 100vh;
+  height: 100lvh;
   overflow: hidden;
+}
+
+/* Soft top feather at y=0 so art never chops off abruptly under Safari's top bar at scroll 0;
+   scrolls away cleanly once user starts scrolling so full art flows behind collapsed capsule */
+.bg-top-seam-fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 88px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--bg-dark) 0%,
+    rgba(7, 7, 10, 0.72) 38%,
+    rgba(7, 7, 10, 0.25) 72%,
+    transparent 100%
+  );
 }
 
 .static-ambient-glow {
@@ -902,7 +917,7 @@ section {
 
 @media (max-width: 768px) {
   .bg-stage-sticky {
-    height: calc(100lvh + 180px);
+    height: calc(100lvh + 80px);
   }
   .container { padding: 0 14px; }
   section { padding: 48px 0; }
