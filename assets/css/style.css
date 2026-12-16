@@ -314,34 +314,31 @@ section {
 .btn-large { padding: 14px 28px; font-size: 0.98rem; }
 .btn-sm { padding: 8px 18px; font-size: 0.84rem; }
 
-/* ===== FIXED CENTERED LOGO HEADER WITH FULL-WIDTH SOFT GRADIENT ON SCROLL ===== */
+/* ===== FIXED CENTERED LOGO HEADER (DESKTOP: FULL-WIDTH GRADIENT; MOBILE: <65% WIDTH SOFT MIST TO KEEP SAFARI BAR TRANSLUCENT) ===== */
 .site-header {
   position: fixed;
-  top: max(10px, env(safe-area-inset-top));
+  top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 4px 0 12px;
+  padding: 12px 0 16px;
   pointer-events: none;
 }
 
 .site-header::before {
   content: '';
   position: absolute;
-  top: -8px;
+  top: 0;
   left: 0;
   right: 0;
   bottom: -44px;
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.72) 14%,
-    rgba(0, 0, 0, 0.94) 30%,
-    rgba(0, 0, 0, 0.94) 52%,
-    rgba(0, 0, 0, 0.74) 68%,
-    rgba(0, 0, 0, 0.44) 80%,
-    rgba(0, 0, 0, 0.18) 90%,
-    rgba(0, 0, 0, 0.04) 96%,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.88) 46%,
+    rgba(0, 0, 0, 0.62) 68%,
+    rgba(0, 0, 0, 0.28) 84%,
+    rgba(0, 0, 0, 0.06) 95%,
     rgba(0, 0, 0, 0) 100%
   );
   opacity: 0;
@@ -940,6 +937,26 @@ section {
 @media (max-width: 768px) {
   .bg-stage-sticky {
     height: calc(100lvh + 80px);
+  }
+  /* Keep mobile fixed header strictly <65% width so iOS 26 Safari NEVER locks the top chrome opaque */
+  .site-header {
+    top: max(8px, env(safe-area-inset-top));
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(62vw, 270px);
+    padding: 6px 0 10px;
+  }
+  .site-header::before {
+    inset: -14px -26px -22px -26px;
+    background: radial-gradient(
+      ellipse 52% 54% at 50% 48%,
+      rgba(0, 0, 0, 0.96) 0%,
+      rgba(0, 0, 0, 0.86) 42%,
+      rgba(0, 0, 0, 0.5) 70%,
+      rgba(0, 0, 0, 0.14) 88%,
+      transparent 100%
+    );
   }
   .container { padding: 0 14px; }
   section { padding: 48px 0; }
