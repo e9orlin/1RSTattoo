@@ -73,11 +73,6 @@ a { color: inherit; }
   pointer-events: none; z-index: 0;
 }
 
-/* Mobile-only smooth opaque shield anchored to bottom:0 behind Safari toolbar */
-.bottom-chrome-shield {
-  display: none;
-}
-
 /* Spot-UV Glossy Lacquer Background (GPU-only transform, zero CPU repaints) */
 .bg-lacquer-art {
   position: fixed;
@@ -131,17 +126,13 @@ a { color: inherit; }
   100% { transform: translate3d(30%, 0, 0); }
 }
 
-/* Smooth fade-in of the rest of the site on scroll (z-index: 2 keeps ALL content above bottom vignette) */
+/* Scroll-driven continuous fade-in/out of the rest of the site */
 .site-body-reveal {
   position: relative;
   z-index: 2;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.site-body-reveal.is-revealed {
-  opacity: 1;
-  pointer-events: auto;
+  will-change: opacity;
 }
 
 /* ===== DIVIDER & ANIMATIONS ===== */
@@ -856,24 +847,6 @@ section {
   .container { padding: 0 14px; }
   section { padding: 48px 0; }
   .portfolio-section { padding-top: 22px; }
-
-  .bottom-chrome-shield {
-    display: block;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: -10px;
-    height: calc(56px + env(safe-area-inset-bottom));
-    background: linear-gradient(
-      to top,
-      #000000 0%,
-      #000000 28%,
-      rgba(0, 0, 0, 0.65) 58%,
-      transparent 100%
-    );
-    pointer-events: none;
-    z-index: 1;
-  }
 
   .site-footer {
     padding-bottom: max(56px, calc(env(safe-area-inset-bottom) + 32px));

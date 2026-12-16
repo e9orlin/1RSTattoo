@@ -47,23 +47,39 @@
     document.querySelectorAll(".fade-in-up").forEach(el => el.classList.add("visible"));
   }, 1800);
 
-  // 2. FIXED HEADER SCROLL STATE & SITE BODY REVEAL
+  // 2. FIXED HEADER SCROLL STATE & CONTINUOUS SCROLL-DRIVEN BODY REVEAL
   const stickyHeader = document.getElementById("sticky-header");
   const bodyReveal = document.getElementById("site-body-reveal");
+  let scrollRafPending = false;
 
-  function handleScroll() {
-    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+  function applyScrollState() {
+    scrollRafPending = false;
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
     if (stickyHeader) {
       stickyHeader.classList.toggle("is-scrolled", scrollY > 12);
     }
     if (bodyReveal) {
       const hasHashTarget = Boolean(window.location.hash && window.location.hash !== "#top");
-      bodyReveal.classList.toggle("is-revealed", scrollY > 16 || hasHashTarget);
+      let alpha = 1;
+      if (!hasHashTarget) {
+        const range = Math.min(280, Math.max(170, window.innerHeight * 0.3));
+        const t = Math.min(1, Math.max(0, (scrollY - 8) / range));
+        alpha = t * t * (3 - 2 * t); // cubic smoothstep
+      }
+      bodyReveal.style.opacity = alpha.toFixed(3);
+      bodyReveal.style.pointerEvents = alpha > 0.15 ? "auto" : "none";
     }
   }
 
+  function handleScroll() {
+    if (scrollRafPending) return;
+    scrollRafPending = true;
+    requestAnimationFrame(applyScrollState);
+  }
+
   window.addEventListener("scroll", handleScroll, { passive: true });
-  handleScroll();
+  window.addEventListener("resize", handleScroll, { passive: true });
+  applyScrollState();
 
   // 3. COPY ADDRESS BUTTON
   const copyBtn = document.getElementById("copy-address-btn");
@@ -281,7 +297,6 @@
       const targetElem = document.querySelector(targetId);
       if (targetElem) {
         e.preventDefault();
-        if (bodyReveal) bodyReveal.classList.add("is-revealed");
         const headerH = stickyHeader ? stickyHeader.offsetHeight : 64;
         const offsetPos = targetElem.getBoundingClientRect().top + window.pageYOffset - headerH;
         window.scrollTo({ top: offsetPos, behavior: "smooth" });
