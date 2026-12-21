@@ -359,9 +359,22 @@ section {
 .nav-container {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 44px;
+}
+
+.brand-slogan {
+  margin-top: 6px;
+  font-size: clamp(0.68rem, 0.78vw, 0.84rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+  user-select: none;
 }
 
 .brand-logo {
@@ -954,9 +967,14 @@ section {
   .brand-logo img { height: 38px; }
   .brand-name { font-size: 1.15rem; }
   .brand-sub { font-size: 0.64rem; margin-top: 3px; }
+  .brand-slogan {
+    margin-top: 5px;
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+  }
 
   .hub-screen {
-    min-height: calc(100svh - 62px);
+    min-height: calc(100svh - 80px);
     padding: 6px 14px 16px;
     justify-content: flex-start;
   }
